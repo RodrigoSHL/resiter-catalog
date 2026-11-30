@@ -666,12 +666,12 @@ img {
   justify-content: space-between;
   align-items: flex-start;
   border-bottom: 2px solid var(--brand-primary);
-  padding-bottom: 5mm;
-  margin-bottom: 6mm;
+  padding-bottom: 3.5mm;
+  margin-bottom: 4mm;
 }
 
 .toc-eyebrow {
-  font-size: 8.5pt;
+  font-size: 8pt;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -681,7 +681,7 @@ img {
 
 .toc-title {
   font-family: var(--font-display);
-  font-size: 20pt;
+  font-size: 18pt;
   font-weight: 900;
   color: var(--brand-navy);
 }
@@ -689,15 +689,16 @@ img {
 .toc-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 6mm;
+  gap: 3.5mm;
   flex: 1;
+  align-content: start;
 }
 
 .toc-category {
   background: var(--surface-subtle);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
-  padding: 5mm;
+  padding: 3.4mm 4mm;
   display: flex;
   flex-direction: column;
 }
@@ -705,22 +706,22 @@ img {
 .toc-cat-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 3.5mm;
-  padding-bottom: 2.5mm;
+  gap: 6px;
+  margin-bottom: 2.2mm;
+  padding-bottom: 1.6mm;
   border-bottom: 1px solid var(--border-light);
 }
 
 .toc-cat-dot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 3px;
   background: var(--brand-primary);
 }
 
 .toc-cat-title {
   font-family: var(--font-display);
-  font-size: 10.5pt;
+  font-size: 9.2pt;
   font-weight: 800;
   color: var(--brand-navy);
 }
@@ -729,15 +730,16 @@ img {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 2.3mm;
+  gap: 1.25mm;
 }
 
 .toc-item {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px;
-  font-size: 9pt;
+  gap: 4px;
+  font-size: 7.7pt;
+  line-height: 1.25;
 }
 
 .toc-item-name {
@@ -751,54 +753,56 @@ img {
 }
 
 .toc-item-meta {
-  font-size: 7.8pt;
+  font-size: 6.9pt;
   color: var(--text-muted);
-  margin-left: 4px;
+  margin-left: 3px;
 }
 
 .toc-dots {
   flex: 1;
   border-bottom: 1px dotted #c5d3e0;
-  margin: 0 4px;
+  margin: 0 3px;
+  min-width: 10px;
 }
 
 .toc-page {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 8.8pt;
+  font-size: 7.7pt;
   color: var(--brand-primary);
+  white-space: nowrap;
 }
 
 /* Leyenda de colores de reciclaje NCh 3322 */
 .toc-legend {
-  margin-top: 6mm;
+  margin-top: 3.5mm;
   background: var(--brand-primary-soft);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 4mm 5mm;
+  padding: 3mm 4.5mm;
 }
 
 .toc-legend-title {
   font-family: var(--font-display);
-  font-size: 8.5pt;
+  font-size: 7.8pt;
   font-weight: 800;
   color: var(--brand-navy);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: 2.5mm;
+  margin-bottom: 1.8mm;
 }
 
 .toc-legend-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 4mm 6mm;
+  gap: 2mm 4.5mm;
 }
 
 .legend-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 8pt;
+  gap: 4px;
+  font-size: 7.4pt;
   color: var(--text-main);
   font-weight: 600;
 }
@@ -1125,7 +1129,26 @@ img {
 
 .models-grid[data-count='6'] {
   grid-template-columns: repeat(3, 1fr);
-  gap: 3.5mm;
+  gap: 2.8mm;
+}
+
+.models-grid[data-count='6'] .model-card {
+  padding: 2.6mm;
+  gap: 1.8mm;
+}
+
+.models-grid[data-count='6'] .model-thumb {
+  height: 15mm;
+}
+
+.models-grid[data-count='6'] .model-code-pill {
+  font-size: 7.2pt;
+  padding: 2px 5px;
+}
+
+.models-grid[data-count='6'] .model-specs {
+  font-size: 7.1pt;
+  gap: 1mm;
 }
 
 .model-card {

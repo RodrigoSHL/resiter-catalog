@@ -215,16 +215,97 @@
           </svg>`;
 
       case 'estacion-triple':
+      case 'metalico-tapa-plana':
         return `
           <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            <rect x="30" y="12" width="220" height="30" rx="5" fill="#FFFFFF" stroke="#0077C0" stroke-width="2.5"/>
-            <text x="140" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#0D233A" font-family="sans-serif">PUNTO DE RECICLAJE · RESITER</text>
-            <rect x="30" y="42" width="220" height="14" fill="#1E293B"/>
-            <rect x="30" y="56" width="73" height="90" fill="#4B6A7D"/>
-            <rect x="103" y="56" width="74" height="90" fill="#FACC15"/>
-            <rect x="177" y="56" width="73" height="90" fill="#1D63C9"/>
-            <circle cx="48" cy="154" r="7" fill="#1E242B"/>
-            <circle cx="232" cy="154" r="7" fill="#1E242B"/>
+            <rect x="26" y="14" width="228" height="24" rx="4" fill="#FFFFFF" stroke="#0077C0" stroke-width="2"/>
+            <text x="140" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0D233A" font-family="sans-serif">PUNTO DE RECICLAJE · METÁLICO</text>
+            <rect x="26" y="38" width="228" height="14" fill="#1E293B"/>
+            <rect x="26" y="52" width="76" height="94" fill="${c1}"/>
+            <rect x="102" y="52" width="76" height="94" fill="${c2}"/>
+            <rect x="178" y="52" width="76" height="94" fill="${c3}"/>
+            <rect x="44" y="42" width="40" height="7" rx="2" fill="#0F172A"/>
+            <rect x="120" y="42" width="40" height="7" rx="2" fill="#0F172A"/>
+            <rect x="196" y="42" width="40" height="7" rx="2" fill="#0F172A"/>
+            <circle cx="44" cy="154" r="6.5" fill="#1E242B"/>
+            <circle cx="236" cy="154" r="6.5" fill="#1E242B"/>
+          </svg>`;
+
+      case 'metalico-techo':
+        return `
+          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
+            <polygon points="16,38 140,8 264,38 256,45 140,18 24,45" fill="#6B3A2A"/>
+            <rect x="34" y="44" width="6" height="44" fill="#1E293B"/>
+            <rect x="240" y="44" width="6" height="44" fill="#1E293B"/>
+            <rect x="34" y="76" width="212" height="10" fill="#1E293B"/>
+            <rect x="34" y="86" width="70" height="62" fill="${c1}"/>
+            <rect x="104" y="86" width="72" height="62" fill="${c2}"/>
+            <rect x="176" y="86" width="70" height="62" fill="${c3}"/>
+            <circle cx="48" cy="155" r="6" fill="#1E242B"/>
+            <circle cx="232" cy="155" r="6" fill="#1E242B"/>
+          </svg>`;
+
+      case 'jaula-metalica':
+        return `
+          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
+            <rect x="36" y="14" width="208" height="22" rx="3" fill="#0D233A"/>
+            <text x="140" y="29" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF" font-family="sans-serif">JAULA DE RECICLAJE · ACOPIO</text>
+            <rect x="36" y="36" width="208" height="114" fill="#F1F5F9" stroke="#1E293B" stroke-width="3.5"/>
+            <line x1="70" y1="36" x2="70" y2="150" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="105" y1="36" x2="105" y2="150" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="140" y1="36" x2="140" y2="150" stroke="#1E293B" stroke-width="2.5"/>
+            <line x1="175" y1="36" x2="175" y2="150" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="210" y1="36" x2="210" y2="150" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="36" y1="74" x2="244" y2="74" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="36" y1="112" x2="244" y2="112" stroke="#64748B" stroke-width="1.5"/>
+            <rect x="36" y="144" width="208" height="8" fill="#475569"/>
+          </svg>`;
+
+      case 'porta-sacas':
+        return `
+          <svg viewBox="0 0 260 170" width="100%" height="150" aria-hidden="true">
+            <rect x="82" y="10" width="96" height="20" rx="3" fill="${c1}"/>
+            <rect x="64" y="34" width="132" height="118" fill="none" stroke="#1E293B" stroke-width="4.5"/>
+            <rect x="76" y="46" width="108" height="96" rx="4" fill="#CBD5E1" stroke="#64748B" stroke-dasharray="5 3" stroke-width="1.8"/>
+            <rect x="92" y="72" width="76" height="44" rx="4" fill="${c2}" opacity="0.9"/>
+          </svg>`;
+
+      case 'carro-movil':
+        return `
+          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
+            <path d="M22 52 L42 52 L42 64" fill="none" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+            <rect x="42" y="34" width="194" height="12" fill="#1E293B"/>
+            <rect x="42" y="46" width="66" height="96" fill="${c1}"/>
+            <rect x="108" y="46" width="66" height="96" fill="${c2}"/>
+            <rect x="174" y="46" width="62" height="96" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/>
+            <line x1="194" y1="46" x2="194" y2="142" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="215" y1="46" x2="215" y2="142" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="174" y1="78" x2="236" y2="78" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="174" y1="110" x2="236" y2="110" stroke="#64748B" stroke-width="1.5"/>
+            <circle cx="60" cy="150" r="8" fill="#1E242B"/>
+            <circle cx="218" cy="150" r="8" fill="#1E242B"/>
+          </svg>`;
+
+      case 'estante-vertical':
+        return `
+          <svg viewBox="0 0 260 170" width="100%" height="150" aria-hidden="true">
+            <rect x="92" y="10" width="76" height="148" rx="4" fill="#1E293B"/>
+            <rect x="100" y="18" width="60" height="28" rx="3" fill="${c1}"/>
+            <rect x="100" y="52" width="60" height="28" rx="3" fill="${c2}"/>
+            <rect x="100" y="86" width="60" height="28" rx="3" fill="${c3}"/>
+            <rect x="100" y="120" width="60" height="28" rx="3" fill="#7C3AED"/>
+          </svg>`;
+
+      case 'accesorios':
+        return `
+          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
+            <rect x="26" y="34" width="52" height="104" rx="5" fill="#DC2626"/>
+            <circle cx="52" cy="52" r="8" fill="#1E293B"/>
+            <rect x="92" y="34" width="52" height="104" rx="5" fill="#FACC15"/>
+            <circle cx="118" cy="52" r="8" fill="#1E293B"/>
+            <rect x="164" y="34" width="90" height="28" rx="4" fill="#0D233A"/>
+            <text x="209" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF" font-family="sans-serif">CENEFA</text>
+            <polygon points="166,118 252,118 242,84 176,84" fill="#BAE6FD" stroke="#0077C0" stroke-width="2" opacity="0.85"/>
           </svg>`;
 
       case 'cigarros':
@@ -435,7 +516,7 @@
       })
       .join('');
 
-    const legendKeys = ['amarillo', 'azul', 'verde', 'gris', 'cafe', 'negro', 'rojo'];
+    const legendKeys = ['azul', 'amarillo', 'gris', 'verde', 'cafe', 'beige', 'negro', 'rojo', 'morado'];
     const legendHtml = legendKeys
       .map((k) => {
         const col = DATA.colores[k];
@@ -655,7 +736,7 @@
       { id: 'all', label: 'Todos' },
       ...DATA.categorias.map((c) => ({
         id: c.id,
-        label: c.nombre.split(' ')[0] === 'Puntos' ? 'Interior' : c.nombre.split(' ')[0] === 'Soluciones' ? 'Especializados' : c.nombre.split(' ')[0] === 'Gran' ? 'Gran Volumen' : 'Exterior'
+        label: c.nombreCorto || c.nombre
       }))
     ];
 

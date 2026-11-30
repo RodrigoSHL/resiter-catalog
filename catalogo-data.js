@@ -70,22 +70,38 @@ window.CATALOGO_DATA = {
     {
       id: 'interior',
       nombre: 'Puntos Limpios de Interior',
+      nombreCorto: 'Interior',
       descripcion: 'Oficinas, colegios, instituciones y áreas comunes'
+    },
+    {
+      id: 'metalicos',
+      nombre: 'Puntos Limpios Metálicos',
+      nombreCorto: 'Metálicos',
+      descripcion: 'Estaciones en acero galvanizado, techos, revestimientos y accesorios'
+    },
+    {
+      id: 'jaulas-estructuras',
+      nombre: 'Jaulas y Estructuras Metálicas',
+      nombreCorto: 'Jaulas / Estruct.',
+      descripcion: 'Jaulas reforzadas, portacontenedores, plegables, carros y estantes'
     },
     {
       id: 'especializados',
       nombre: 'Soluciones Compactas y Especializadas',
+      nombreCorto: 'Especializados',
       descripcion: 'Espacios reducidos, botellas, bolsas y recolección de pilas'
-    },
-    {
-      id: 'gran-volumen',
-      nombre: 'Gran Volumen y Reciclaje Municipal',
-      descripcion: 'Alto tráfico, bodegas, industrias y vía pública'
     },
     {
       id: 'exterior',
       nombre: 'Espacios Públicos, Exterior y Temáticos',
+      nombreCorto: 'Exterior',
       descripcion: 'Parques, áreas urbanas, mascotas, cigarrillos y educación'
+    },
+    {
+      id: 'gran-volumen',
+      nombre: 'Gran Volumen y Reciclaje Municipal',
+      nombreCorto: 'Gran Volumen',
+      descripcion: 'Alto tráfico, bodegas, industrias y vía pública'
     }
   ],
 
@@ -1251,6 +1267,1197 @@ window.CATALOGO_DATA = {
           medidas: 'Arco: 115 cm · Tambor: 58 cm · Prof.: 40 cm',
           material: 'LDPE',
           notas: ['Puerta frontal para vaciado sencillo'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    // ========================================================================
+    // CATEGORÍA: PUNTOS LIMPIOS METÁLICOS
+    // ========================================================================
+    {
+      id: 'metalico-tipo-a',
+      categoria: 'metalicos',
+      nombre: 'Puntos Limpios Metálicos Tipo A',
+      subtitulo: 'Tapa plana en acero galvanizado, ideal para interiores y espacios sobrios.',
+      descripcion:
+        'Estaciones metálicas modulares de 1 a 5 cuerpos para oficinas, recepciones, hall central, colegios, casinos, pasillos, bodegas y áreas de producción. Pueden adaptarse a exteriores incorporando tapa acrílica.',
+      ambiente: ['Interior', 'Oficinas', 'Casinos', 'Bodegas'],
+      etiqueta: 'Destacado · CRA003',
+      visualTipo: 'metalico-tapa-plana',
+      imagenes: {
+        principal: 'assets/productos/metalico-tipo-a-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'shield',
+          titulo: 'Acero galvanizado robusto',
+          texto: 'Estructura metálica de larga vida útil con gráfica adhesiva laminada.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Tapa abatible y movilidad',
+          texto: 'Acceso rápido de vaciado con ruedas giratorias con y sin freno.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Todas las categorías de reciclaje',
+          texto: 'Personalizable en colores y gráfica bajo normativa vigente (NCh 3322).'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Gráfica laminada',
+        capacidadResumen: '180 a 720 L (1 a 5 cuerpos)',
+        aperturas: 'Tapa plana abatible · Boca 20 × 20 cm'
+      },
+      colores: ['azul', 'amarillo', 'gris', 'verde', 'cafe', 'beige', 'negro', 'rojo', 'morado'],
+      modelos: [
+        {
+          codigo: 'CRA001 · 1 CUERPO',
+          capacidad: '180 litros',
+          medidas: 'Ancho 50 × Alto 90 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRA002 · 2 CUERPOS',
+          capacidad: '270 litros',
+          medidas: 'Ancho 75 × Alto 90 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRA003 · 3 CUERPOS',
+          capacidad: '360 litros',
+          medidas: 'Ancho 100 × Alto 90 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Producto destacado', 'Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRA004 · 4 CUERPOS',
+          capacidad: '540 litros',
+          medidas: 'Ancho 150 × Alto 90 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRA005 · 5 CUERPOS',
+          capacidad: '720 litros',
+          medidas: 'Ancho 200 × Alto 90 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: {
+        titulo: 'Accesorios compatibles (CRA001–005)',
+        items: [
+          'Buzón lateral de reciclaje (pilas, tabs, tapas PET)',
+          'Cenefa superior identificadora',
+          'Tapas acrílicas para uso exterior y control de olores'
+        ]
+      },
+      visible: true
+    },
+
+    {
+      id: 'metalico-tipo-b',
+      categoria: 'metalicos',
+      nombre: 'Puntos Limpios Metálicos Tipo B',
+      subtitulo: 'Tapa diagonal de alta visibilidad para interiores y espacios corporativos.',
+      descripcion:
+        'Contenedores metálicos de 1 a 5 cuerpos con tapa inclinada que resalta la gráfica y facilita la identificación de cada fracción tanto de lejos como de cerca. Ideales para recepciones, colegios, casinos, pasillos y producción.',
+      ambiente: ['Interior', 'Recepciones', 'Colegios', 'Producción'],
+      etiqueta: 'Destacado · CRB003',
+      visualTipo: 'metalico-tapa-plana',
+      imagenes: {
+        principal: 'assets/productos/metalico-tipo-b-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'check',
+          titulo: 'Tapa diagonal ergonómica',
+          texto: 'Mejora la visibilidad frontal de las bocas y evita apoyar objetos encima.'
+        },
+        {
+          icono: 'shield',
+          titulo: 'Acero galvanizado y gráfica laminada',
+          texto: 'Resistente al uso continuo con vinilo adhesivo protegido.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Fácil mantención y traslado',
+          texto: 'Tapa abatible para retiro limpio y ruedas con y sin freno.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Gráfica laminada',
+        capacidadResumen: '180 a 720 L (1 a 5 cuerpos)',
+        aperturas: 'Tapa diagonal abatible · Boca 20 × 20 cm'
+      },
+      colores: ['azul', 'amarillo', 'gris', 'verde', 'cafe', 'beige', 'negro', 'rojo', 'morado'],
+      modelos: [
+        {
+          codigo: 'CRB001 · 1 CUERPO',
+          capacidad: '180 litros',
+          medidas: 'Ancho 50 × Alto 90/100 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRB002 · 2 CUERPOS',
+          capacidad: '270 litros',
+          medidas: 'Ancho 75 × Alto 90/100 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRB003 · 3 CUERPOS',
+          capacidad: '360 litros',
+          medidas: 'Ancho 100 × Alto 90/100 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Producto destacado', 'Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRB004 · 4 CUERPOS',
+          capacidad: '540 litros',
+          medidas: 'Ancho 150 × Alto 90/100 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRB005 · 5 CUERPOS',
+          capacidad: '720 litros',
+          medidas: 'Ancho 200 × Alto 90/100 × Prof. 45 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: {
+        titulo: 'Accesorios compatibles (CRB001–005)',
+        items: [
+          'Buzón lateral de reciclaje',
+          'Cenefas superiores personalizables',
+          'Tapas acrílicas para protección exterior'
+        ]
+      },
+      visible: true
+    },
+
+    {
+      id: 'metalico-tipo-c',
+      categoria: 'metalicos',
+      nombre: 'Puntos Limpios Metálicos Tipo C',
+      subtitulo: 'Con techo de dos aguas en teja asfáltica para interiores y exteriores.',
+      descripcion:
+        'Estaciones metálicas de 1 a 5 cuerpos diseñadas para operar tanto en interior como a la intemperie. Su techo a dos aguas con teja asfáltica protege los residuos de la lluvia y el sol aportando un diseño distintivo.',
+      ambiente: ['Exterior', 'Interior', 'Colegios', 'Patios'],
+      etiqueta: 'Teja Asfáltica',
+      visualTipo: 'metalico-techo',
+      imagenes: {
+        principal: 'assets/productos/metalico-tipo-c-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'shield',
+          titulo: 'Techo a dos aguas en teja asfáltica',
+          texto: 'Alta durabilidad frente a lluvia y sol para instalación exterior.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Movilidad integrada',
+          texto: 'Incluye ruedas con y sin freno para reubicar la estación según demanda.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Gráfica laminada personalizable',
+          texto: 'Colores por fracción según normativa vigente y marca institucional.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Teja asfáltica',
+        capacidadResumen: '180 a 720 L (1 a 5 cuerpos)',
+        aperturas: 'Boca 20 × 20 cm · Altura total 200 cm'
+      },
+      colores: ['azul', 'amarillo', 'gris', 'verde', 'cafe', 'beige', 'negro', 'rojo', 'morado'],
+      modelos: [
+        {
+          codigo: 'CRC001 · 1 CUERPO',
+          capacidad: '180 litros',
+          medidas: 'Ancho 45 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Teja asfáltica',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRC002 · 2 CUERPOS',
+          capacidad: '270 litros',
+          medidas: 'Ancho 75 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Teja asfáltica',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRC003 · 3 CUERPOS',
+          capacidad: '360 litros',
+          medidas: 'Ancho 100 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Teja asfáltica',
+          notas: ['Producto destacado', 'Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRC004 · 4 CUERPOS',
+          capacidad: '540 litros',
+          medidas: 'Ancho 150 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Teja asfáltica',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRC005 · 5 CUERPOS',
+          capacidad: '720 litros',
+          medidas: 'Ancho 200 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Teja asfáltica',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: {
+        titulo: 'Accesorios compatibles (CRC001–005)',
+        items: ['Buzón lateral de reciclaje', 'Tapas acrílicas protectoras']
+      },
+      visible: true
+    },
+
+    {
+      id: 'metalico-tipo-d',
+      categoria: 'metalicos',
+      nombre: 'Puntos Limpios Metálicos Tipo D',
+      subtitulo: 'Techo EcoFriendly con cenefa preparada para vegetación y estética verde.',
+      descripcion:
+        'Puntos limpios metálicos de 1 a 5 cuerpos aptos para interiores y exteriores. Su techo y cenefa superior están diseñados para incorporar decoraciones orgánicas, proyectando una imagen amigable y ecológica.',
+      ambiente: ['Interior', 'Exterior', 'Parques', 'Instituciones'],
+      etiqueta: 'Techo EcoFriendly',
+      visualTipo: 'metalico-techo',
+      imagenes: {
+        principal: 'assets/productos/metalico-tipo-d-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'recycle',
+          titulo: 'Cenefa EcoFriendly',
+          texto: 'Techo superior diseñado para decoración orgánica y mensaje sustentable.'
+        },
+        {
+          icono: 'shield',
+          titulo: 'Construcción en acero galvanizado',
+          texto: 'Incluye teja asfáltica y gráfica adhesiva laminada de alta resistencia.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Ruedas con y sin freno',
+          texto: 'Permite desplazar y fijar con seguridad la estación en cualquier espacio.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Teja asfáltica · Gráfica',
+        capacidadResumen: '180 a 720 L (1 a 5 cuerpos)',
+        aperturas: 'Boca 20 × 20 cm · Altura total 200 cm'
+      },
+      colores: ['azul', 'amarillo', 'gris', 'verde', 'cafe', 'beige', 'negro', 'rojo', 'morado'],
+      modelos: [
+        {
+          codigo: 'CRD001 · 1 CUERPO',
+          capacidad: '180 litros',
+          medidas: 'Ancho 45 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Techo Eco',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRD002 · 2 CUERPOS',
+          capacidad: '270 litros',
+          medidas: 'Ancho 75 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Techo Eco',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRD003 · 3 CUERPOS',
+          capacidad: '360 litros',
+          medidas: 'Ancho 100 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Techo Eco',
+          notas: ['Producto destacado', 'Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRD004 · 4 CUERPOS',
+          capacidad: '540 litros',
+          medidas: 'Ancho 150 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Techo Eco',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRD005 · 5 CUERPOS',
+          capacidad: '720 litros',
+          medidas: 'Ancho 200 × Alto 90/200 × Prof. 45 cm',
+          material: 'Acero galv. + Techo Eco',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: {
+        titulo: 'Accesorios compatibles (CRD001–005)',
+        items: ['Buzón lateral de reciclaje', 'Tapas acrílicas protectoras']
+      },
+      visible: true
+    },
+
+    {
+      id: 'revestimiento-contenedores-crm',
+      categoria: 'metalicos',
+      nombre: 'Punto Limpio para Contenedores (Serie CRM)',
+      subtitulo: 'Revestimiento metálico de tamaño mediano para organizar contenedores plásticos.',
+      descripcion:
+        'Estructura metálica con puertas frontales y cenefa superior que permite almacenar, proteger y presentar de forma ordenada los contenedores plásticos comunes según residuo. Adecuado para plazas, parques, colegios, galpones y estacionamientos.',
+      ambiente: ['Exterior', 'Interior', 'Plazas', 'Estacionamientos'],
+      etiqueta: 'Destacado · CRM005',
+      visualTipo: 'metalico-tapa-plana',
+      imagenes: {
+        principal: 'assets/productos/revestimiento-crm-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'grid',
+          titulo: 'De 1 a 6 cuerpos modulares',
+          texto: 'Cubre capacidades combinadas desde 360 L hasta 2.160 L.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Puertas frontales de acceso',
+          texto: 'Facilitan el retiro y reemplazo de los contenedores plásticos internos.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Cenefa de 25 cm incluida',
+          texto: 'Gráfica adhesiva laminada con señalética educativa por residuo.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Gráfica laminada',
+        capacidadResumen: '360 a 2.160 L (1 a 6 cuerpos)',
+        aperturas: 'Boca 20 × 20 cm · Puertas frontales + Cenefa 25 cm'
+      },
+      colores: ['azul', 'amarillo', 'gris', 'verde', 'cafe', 'beige', 'negro', 'rojo', 'morado'],
+      modelos: [
+        {
+          codigo: 'CRM001 · 1 CUERPO',
+          capacidad: '360 litros',
+          medidas: '100 × 120 × 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRM002 · 2 CUERPOS',
+          capacidad: '720 litros',
+          medidas: '200 × 120 × 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRM003 · 3 CUERPOS',
+          capacidad: '1.080 litros',
+          medidas: '300 × 120 × 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRM004 · 4 CUERPOS',
+          capacidad: '1.440 litros',
+          medidas: '400 × 120 × 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRM005 · 5 CUERPOS',
+          capacidad: '1.800 litros',
+          medidas: '500 × 120 × 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Producto destacado · 20 × 20 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRM006 · 6 CUERPOS',
+          capacidad: '2.160 litros',
+          medidas: '600 × 120 × 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 20 × 20 cm'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    {
+      id: 'punto-limpio-alfa',
+      categoria: 'metalicos',
+      nombre: 'Puntos Limpios Modelo Alfa',
+      subtitulo: 'Estación metálica de gran volumen con techo en teja asfáltica.',
+      descripcion:
+        'Pensados para albergar grandes volúmenes de residuos (1.000 a 6.000 L) en espacios amplios interiores o exteriores como bodegas, galpones, ingresos a plantas, patios, estacionamientos, parques y colegios. Permite gráfica personalizada en cara posterior.',
+      ambiente: ['Exterior', 'Plantas', 'Galpones', 'Parques'],
+      etiqueta: 'Hasta 6.000 L',
+      visualTipo: 'metalico-techo',
+      imagenes: {
+        principal: 'assets/productos/modelo-alfa-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'ruler',
+          titulo: 'Gran capacidad modular',
+          texto: '1.000 L por cuerpo, escalable de 1 hasta 6 cuerpos (6.000 L).'
+        },
+        {
+          icono: 'shield',
+          titulo: 'Techo de teja asfáltica',
+          texto: 'Acero galvanizado con cubierta resistente a condiciones climáticas.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Gráfica frontal y posterior',
+          texto: 'Adhesivo laminado personalizable incluso en la cara trasera.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Techo teja asfáltica',
+        capacidadResumen: '1.000 a 6.000 L (1 a 6 cuerpos)',
+        aperturas: 'Boca amplia 30 × 30 cm · Alto 200 cm'
+      },
+      colores: ['azul', 'amarillo', 'gris', 'verde', 'cafe', 'beige', 'negro', 'rojo', 'morado'],
+      modelos: [
+        {
+          codigo: 'CRGA001 · 1 CUERPO',
+          capacidad: '1.000 litros',
+          medidas: '100 × 200 × 100 cm',
+          material: 'Acero galv. + Teja',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRGA002 · 2 CUERPOS',
+          capacidad: '2.000 litros',
+          medidas: '200 × 200 × 100 cm',
+          material: 'Acero galv. + Teja',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRGA003 · 3 CUERPOS',
+          capacidad: '3.000 litros',
+          medidas: '300 × 200 × 100 cm',
+          material: 'Acero galv. + Teja',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRGA004 · 4 CUERPOS',
+          capacidad: '4.000 litros',
+          medidas: '400 × 200 × 100 cm',
+          material: 'Acero galv. + Teja',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRGA005 · 5 CUERPOS',
+          capacidad: '5.000 litros',
+          medidas: '500 × 200 × 100 cm',
+          material: 'Acero galv. + Teja',
+          notas: ['Producto destacado · 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRGA006 · 6 CUERPOS',
+          capacidad: '6.000 litros',
+          medidas: '600 × 200 × 100 cm',
+          material: 'Acero galv. + Teja',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    {
+      id: 'punto-limpio-beta',
+      categoria: 'metalicos',
+      nombre: 'Puntos Limpios Modelo Beta',
+      subtitulo: 'Estación metálica de gran volumen con cenefa superior de 30 cm.',
+      descripcion:
+        'Versión de gran capacidad (1.000 a 6.000 L) con remate en cenefa institucional de 30 cm de alto, ideal para bodegas, galpones, ingresos a plantas, estacionamientos, patios, colegios y plazas. Permite gráfica personalizada posterior.',
+      ambiente: ['Interior', 'Exterior', 'Bodegas', 'Plantas'],
+      etiqueta: 'Cenefa 30 cm',
+      visualTipo: 'metalico-tapa-plana',
+      imagenes: {
+        principal: 'assets/productos/modelo-beta-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'ruler',
+          titulo: 'Hasta 6.000 litros de acopio',
+          texto: 'Formatos de 1 a 6 cuerpos con 1.000 L por módulo.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Cenefa institucional de 30 cm',
+          texto: 'Espacio destacado para logotipo, señalética y mensaje ambiental.'
+        },
+        {
+          icono: 'shield',
+          titulo: 'Acero galvanizado + laminado',
+          texto: 'Diseñado para operación intensiva con gráfica posterior opcional.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Gráfica laminada',
+        capacidadResumen: '1.000 a 6.000 L (1 a 6 cuerpos)',
+        aperturas: 'Boca 30 × 30 cm · Cenefa 30 cm incluida'
+      },
+      colores: ['azul', 'amarillo', 'gris', 'verde', 'cafe', 'beige', 'negro', 'rojo', 'morado'],
+      modelos: [
+        {
+          codigo: 'BETA 1 CUERPO (CRGA001)',
+          capacidad: '1.000 litros',
+          medidas: '100 × 200 × 100 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'BETA 2 CUERPOS (CRGA002)',
+          capacidad: '2.000 litros',
+          medidas: '200 × 200 × 100 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'BETA 3 CUERPOS (CRGA003)',
+          capacidad: '3.000 litros',
+          medidas: '300 × 200 × 100 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'BETA 4 CUERPOS (CRGA004)',
+          capacidad: '4.000 litros',
+          medidas: '400 × 200 × 100 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'BETA 5 CUERPOS (CRGA005)',
+          capacidad: '5.000 litros',
+          medidas: '500 × 200 × 100 cm',
+          material: 'Acero galvanizado',
+          notas: ['Producto destacado · 30 × 30 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'BETA 6 CUERPOS (CRGA006)',
+          capacidad: '6.000 litros',
+          medidas: '600 × 200 × 100 cm',
+          material: 'Acero galvanizado',
+          notas: ['Abertura: 30 × 30 cm'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    {
+      id: 'accesorios-estructuras',
+      categoria: 'metalicos',
+      nombre: 'Accesorios para Estructuras Metálicas',
+      subtitulo: 'Complementos modulares para ampliar funcionalidad en interiores y exteriores.',
+      descripcion:
+        'Línea de accesorios intercambiables diseñados para potenciar los puntos limpios metálicos de forma rápida: buzones para residuos pequeños, cenefas de señalética y tapas acrílicas de control de olores y protección exterior.',
+      ambiente: ['Interior', 'Exterior', 'Complementos'],
+      etiqueta: 'Modular',
+      visualTipo: 'accesorios',
+      imagenes: {
+        principal: 'assets/productos/accesorios-estructuras-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'sliders',
+          titulo: 'Instalación rápida',
+          texto: 'Se acoplan directamente a las series metálicas CRA, CRB, CRC y CRD.'
+        },
+        {
+          icono: 'recycle',
+          titulo: 'Residuos de menor volumen',
+          texto: 'El buzón lateral permite segregar pilas, tabs de latas y tapas PET.'
+        },
+        {
+          icono: 'shield',
+          titulo: 'Protección y control de olores',
+          texto: 'Las tapas acrílicas evitan dispersión de olores y adaptan a exterior.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Acrílico · Gráfica laminada',
+        capacidadResumen: '3 accesorios compatibles',
+        aperturas: 'Compatibles con series CRA, CRB, CRC y CRD'
+      },
+      colores: ['rojo', 'cafe', 'amarillo', 'azul', 'transparente'],
+      modelos: [
+        {
+          codigo: 'BUZÓN DE RECICLAJE',
+          capacidad: 'Residuos de menor volumen',
+          medidas: 'Accesorio lateral intercambiable',
+          material: 'Acero galvanizado + gráfica',
+          notas: [
+            'Producto destacado · Útil para pilas, tabs de latas y tapas plásticas',
+            'Compatible: CRA001–005, CRB001–005, CRC001–005, CRD001–005'
+          ],
+          imagen: ''
+        },
+        {
+          codigo: 'CENEFAS DE RECICLAJE',
+          capacidad: 'Señalética superior',
+          medidas: 'Ajustada al ancho de la estación',
+          material: 'Acero galvanizado + vinilo laminado',
+          notas: [
+            'Destaca la zona de reciclaje y suma información o logo corporativo',
+            'Compatible: CRA001–005 y CRB001–005'
+          ],
+          imagen: ''
+        },
+        {
+          codigo: 'TAPAS ACRÍLICAS',
+          capacidad: 'Bloqueo de olores / exterior',
+          medidas: 'Ajustada a bocas superiores',
+          material: 'Acrílico resistente transparente',
+          notas: [
+            'Bloquea olores, evita dispersión e impide deposición de desechos no deseados',
+            'Compatible: CRA001–005, CRB001–005, CRC001–005, CRD001–005'
+          ],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    // ========================================================================
+    // CATEGORÍA: JAULAS Y ESTRUCTURAS METÁLICAS
+    // ========================================================================
+    {
+      id: 'portacontenedores-reciclaje',
+      categoria: 'jaulas-estructuras',
+      nombre: 'Portacontenedores de Reciclaje',
+      subtitulo: 'Estructura metálica para delimitar contenedores plásticos y kits antiderrames.',
+      descripcion:
+        'Marco metálico con cenefa superior de 40 cm y puerta frontal diseñado para delimitar contenedores plásticos de 110, 240, 660 o 1.100 L asignados a residuos específicos o equipos de emergencia antiderrames en áreas industriales.',
+      ambiente: ['Industrial', 'Bodegas', 'Exterior', 'Emergencias'],
+      etiqueta: 'Para 110 a 1.100 L',
+      visualTipo: 'jaula-metalica',
+      imagenes: {
+        principal: 'assets/productos/portacontenedores-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'shield',
+          titulo: 'Orden industrial y seguridad',
+          texto: 'Delimita puestos fijos para contenedores o kits antiderrames.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Cenefa de 40 cm de alto',
+          texto: 'Amplia señalética laminada visible a larga distancia en planta.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Puerta frontal operativa',
+          texto: 'Permite retirar y reponer contenedores con ruedas sin esfuerzo.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Gráfica laminada',
+        capacidadResumen: 'Para 110, 240, 660 y 1.100 L',
+        aperturas: 'Puerta frontal · Cenefa 40 cm de alto'
+      },
+      colores: ['amarillo', 'azul', 'verde', 'gris', 'rojo', 'negro'],
+      modelos: [
+        {
+          codigo: 'CRK001 · 1 RESIDUO',
+          capacidad: 'Contenedor 110 o 240 L',
+          medidas: 'Ancho 80 × Alto 150 × Prof. 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Puerta frontal'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRK002 · 2 RESIDUOS',
+          capacidad: 'Contenedores 110 o 240 L',
+          medidas: 'Ancho 150 × Alto 150 × Prof. 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Puerta frontal'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRK003 · 3 RESIDUOS',
+          capacidad: 'Contenedores 110 o 240 L',
+          medidas: 'Ancho 220 × Alto 150 × Prof. 80 cm',
+          material: 'Acero galvanizado',
+          notas: ['Puerta frontal'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRK004 · 1.100 LITROS',
+          capacidad: 'Contenedor 660 o 1.100 L',
+          medidas: 'Ancho 150 × Alto 180 × Prof. 110 cm',
+          material: 'Acero galvanizado',
+          notas: ['Puerta frontal gran volumen'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: {
+        titulo: 'Nota importante',
+        items: [
+          'La estructura portacontenedor NO incluye los contenedores plásticos',
+          'Compatible con nuestra línea Mobicolor de 120, 240, 770 y 1.100 L'
+        ]
+      },
+      visible: true
+    },
+
+    {
+      id: 'jaulas-metalicas',
+      categoria: 'jaulas-estructuras',
+      nombre: 'Modelo Jaulas Metálicas',
+      subtitulo: 'Puntos limpios reforzados para residuos apilables y de gran tamaño.',
+      descripcion:
+        'Jaulas metálicas pintadas con rejas reforzadas y piso en terciado de 15 mm, concebidas para almacenar cartón, papel, botellas plásticas y materiales voluminosos en áreas industriales, producción, estacionamientos y galpones.',
+      ambiente: ['Industrial', 'Galpones', 'Estacionamientos', 'Exterior'],
+      etiqueta: '1.000 a 2.000 L',
+      visualTipo: 'jaula-metalica',
+      imagenes: {
+        principal: 'assets/productos/jaulas-metalicas-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'shield',
+          titulo: 'Rejas reforzadas + piso 15 mm',
+          texto: 'Estructura metálica pintada con base de terciado gris de 15 mm.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Abertura frontal amplia',
+          texto: 'Facilita la carga y descarga de cartón prensado, sacas y bultos.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Cenefa de 25 cm incluida',
+          texto: 'Identificación clara del residuo apilable asignado.'
+        }
+      ],
+      especificaciones: {
+        material: 'Metálica pintada · Rejas reforzadas · Piso 15 mm',
+        capacidadResumen: '1.000, 1.500 y 2.000 L',
+        aperturas: 'Abertura frontal · Cenefa 25 cm incluida'
+      },
+      colores: ['negro', 'gris', 'amarillo', 'azul'],
+      modelos: [
+        {
+          codigo: 'CRJ001 · JAULA 1 RESIDUO',
+          capacidad: '1.000 litros',
+          medidas: 'Ancho 100 × Alto 110 × Prof. 100 cm',
+          material: 'Metálica reforzada',
+          notas: ['Abertura frontal', 'Piso terciado 15 mm gris'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRJ002 · JAULA 1,5 M',
+          capacidad: '1.500 litros',
+          medidas: 'Ancho 150 × Alto 110 × Prof. 100 cm',
+          material: 'Metálica reforzada',
+          notas: ['Abertura frontal', 'Piso terciado 15 mm gris'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRJ003 · JAULA 2 SACAS',
+          capacidad: '2.000 litros',
+          medidas: 'Ancho 200 × Alto 110 × Prof. 100 cm',
+          material: 'Metálica reforzada',
+          notas: ['Doble compartimiento', 'Abertura frontal'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    {
+      id: 'jaula-exterior-techo',
+      categoria: 'jaulas-estructuras',
+      nombre: 'Jaula Exterior con Techo Metálico',
+      subtitulo: 'Estructura metálica de gran formato para acopio protegido a la intemperie.',
+      descripcion:
+        'Jaula exterior reforzada de 280 cm de ancho con techo metálico superior (300 × 150 cm) para resguardar materiales apilables como cartón, papel y botellas en áreas industriales, estacionamientos y galpones. Incluye cenefa con gráfica de 280 × 60 cm.',
+      ambiente: ['Exterior', 'Industrial', 'Estacionamientos', 'Galpones'],
+      etiqueta: 'Techo Metálico',
+      visualTipo: 'jaula-metalica',
+      imagenes: {
+        principal: 'assets/productos/jaula-exterior-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'shield',
+          titulo: 'Protección climática total',
+          texto: 'Techo metálico de 300 × 150 cm con altura de 200 a 220 cm.'
+        },
+        {
+          icono: 'ruler',
+          titulo: 'Gran capacidad de acopio',
+          texto: 'Cuerpo de 280 × 120 × 100 cm en rejas reforzadas con puertas.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Cenefa gráfica de gran tamaño',
+          texto: 'Incluye cenefa frontal personalizable de 280 × 60 cm.'
+        }
+      ],
+      especificaciones: {
+        material: 'Estructura metálica pintada · Rejas reforzadas',
+        capacidadResumen: 'Acopio gran volumen (280 cm ancho)',
+        aperturas: 'Puertas frontales + Techo metálico 200–220 cm'
+      },
+      colores: ['negro', 'amarillo', 'azul', 'gris'],
+      modelos: [
+        {
+          codigo: 'JAU001 · JAULA EXTERIOR',
+          capacidad: 'Acopio apilable gran formato',
+          medidas: 'Ancho 280 × Alto 120 × Prof. 100 cm',
+          material: 'Metálica pintada y rejas reforzadas',
+          notas: ['Incluye cenefa con gráfica de 280 × 60 cm'],
+          imagen: ''
+        },
+        {
+          codigo: 'TECHO METÁLICO',
+          capacidad: 'Cubierta protectora exterior',
+          medidas: 'Ancho 300 × Alto 200–220 × Prof. 150 cm',
+          material: 'Estructura y cubierta metálica',
+          notas: ['Protege cartón y reciclables de lluvia y sol'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    {
+      id: 'porta-sacas-plegable',
+      categoria: 'jaulas-estructuras',
+      nombre: 'Porta Sacas Plegable',
+      subtitulo: 'Estructura metálica plegable y apilable con gancho para sacas de 1.000 L.',
+      descripcion:
+        'Adaptado para eventos, colegios, centros de acopio, galpones y estacionamientos. Incorpora ganchos para fijar maxisacas y sistema plegable que ahorra espacio en bodega y reduce drásticamente los costos de transporte.',
+      ambiente: ['Eventos', 'Centros de Acopio', 'Galpones', 'Colegios'],
+      etiqueta: 'Plegable · 1.000 L',
+      visualTipo: 'porta-sacas',
+      imagenes: {
+        principal: 'assets/productos/porta-sacas-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'layers',
+          titulo: 'Plegable y apilable',
+          texto: 'Se pliega plano para apilar múltiples unidades y ahorrar flete.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Gancho integrado para sacas',
+          texto: 'Sujeción firme para bolsas y sacas de gran capacidad (1.000 L).'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Cenefa superior 50 × 30 cm',
+          texto: 'Identificación rápida del residuo en eventos o campañas.'
+        }
+      ],
+      especificaciones: {
+        material: 'Estructura metálica plegable',
+        capacidadResumen: '1.000 litros',
+        aperturas: 'Superior abierta con gancho · Cenefa 50 × 30 cm'
+      },
+      colores: ['negro', 'gris'],
+      modelos: [
+        {
+          codigo: 'SC001 · PORTA SACAS',
+          capacidad: '1.000 litros',
+          medidas: 'Ancho 100 × Alto 160 × Prof. 100 cm',
+          material: 'Estructura metálica',
+          notas: [
+            'Sistema de plegado rápido y almacenamiento apilable',
+            'Incluye ganchos para sacas y cenefa de 50 × 30 cm'
+          ],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    {
+      id: 'contenedor-plegable',
+      categoria: 'jaulas-estructuras',
+      nombre: 'Contenedor Plegable (4 Caras)',
+      subtitulo: 'Contenedor metálico plegable de 1.000 L con gráfica en sus cuatro caras.',
+      descripcion:
+        'Contenedor metálico en acero galvanizado con sistema plegable mediante pomeles: fácil de armar, transportar y apilar. Cuenta con revestimiento de vinilo autoadhesivo laminado en sus 4 caras, gancho para sacas y diseño corporativo personalizado.',
+      ambiente: ['Eventos', 'Activaciones', 'Colegios', 'Interior / Exterior'],
+      etiqueta: '4 Caras · Plegable',
+      visualTipo: 'porta-sacas',
+      imagenes: {
+        principal: 'assets/productos/contenedor-plegable-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'layers',
+          titulo: 'Sistema plegable con pomeles',
+          texto: 'Armado rápido sin herramientas y almacenamiento compacto apilable.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Branding 360° en 4 caras',
+          texto: 'Confección y diseño personalizado con colores y logos corporativos.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Gancho para sacas + cenefa',
+          texto: 'Cenefa identificadora de 100 × 20 cm y soporte interior de saca.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Gráfica laminada 4 caras',
+        capacidadResumen: '1.000 litros',
+        aperturas: 'Superior con gancho · Cenefa 100 × 20 cm'
+      },
+      colores: ['amarillo', 'azul', 'verde', 'gris', 'negro'],
+      modelos: [
+        {
+          codigo: 'CPL001 · 4 CARAS',
+          capacidad: '1.000 litros',
+          medidas: 'Ancho 100 × Alto 130 × Prof. 100 cm',
+          material: 'Acero galvanizado + vinilo laminado',
+          notas: [
+            'Sistema plegable con pomeles y capacidad de apilamiento',
+            'Revestimiento gráfico en las 4 caras y cenefa 100 × 20 cm',
+            'Servicio de diseño personalizado con colores y logotipos'
+          ],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    {
+      id: 'contenedor-carro-movil',
+      categoria: 'jaulas-estructuras',
+      nombre: 'Contenedor Carro Móvil',
+      subtitulo: 'Carro metálico de 3 compartimientos con ruedas y manilla de transporte.',
+      descripcion:
+        'Estructura híbrida dividida en dos compartimientos cerrados para residuos y un compartimiento lateral tipo jaula (ideal para cartón o voluminosos). Adaptado para oficinas, casinos, pasillos, bodegas y áreas de producción.',
+      ambiente: ['Interior', 'Exterior', 'Bodegas', 'Producción'],
+      etiqueta: '3 Residuos · 750 L',
+      visualTipo: 'carro-movil',
+      imagenes: {
+        principal: 'assets/productos/carro-movil-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'grid',
+          titulo: 'Configuración mixta 2 + 1 jaula',
+          texto: 'Dos espacios cerrados más un compartimiento enrejado para cartón.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Transporte sin esfuerzo',
+          texto: 'Incluye manilla ergonómica lateral y ruedas de alto tráfico.'
+        },
+        {
+          icono: 'shield',
+          titulo: 'Acero galvanizado + gráfica',
+          texto: 'Acabado industrial con gráfica adhesiva laminada personalizable.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Gráfica laminada',
+        capacidadResumen: '750 litros (3 compartimientos)',
+        aperturas: 'Bocas 20 × 20 cm + compartimiento jaula'
+      },
+      colores: ['amarillo', 'azul', 'gris', 'verde', 'negro'],
+      modelos: [
+        {
+          codigo: 'MV001 · 3 RESIDUOS',
+          capacidad: '750 litros',
+          medidas: 'Ancho 100 × Alto 100 × Prof. 75 cm',
+          material: 'Acero galvanizado',
+          notas: [
+            'Abertura superior: 20 × 20 cm',
+            '2 compartimientos cerrados + 1 compartimiento tipo jaula',
+            'Incluye manilla y ruedas para fácil traslado'
+          ],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    {
+      id: 'estante-4-compartimientos',
+      categoria: 'jaulas-estructuras',
+      nombre: 'Estante de Reciclaje 4 Compartimientos',
+      subtitulo: 'Torre metálica vertical compacta con 4 cajones galvanizados extraíbles.',
+      descripcion:
+        'Estructura vertical de solo 45 cm de ancho, ideal para oficinas, recepciones, pasillos, colegios, casinos y entornos de trabajo con espacios reducidos. Sus 4 cajones extraíbles en lata galvanizada permiten mantener el orden y vaciar con facilidad.',
+      ambiente: ['Interior', 'Oficinas', 'Espacios reducidos', 'Casinos'],
+      etiqueta: 'Ultra compacto · 45 cm',
+      visualTipo: 'estante-vertical',
+      imagenes: {
+        principal: 'assets/productos/estante-4-compartimientos-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'layers',
+          titulo: 'Aprovechamiento vertical',
+          texto: '4 fracciones completas ocupando solo 45 × 50 cm de superficie.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Cajones metálicos extraíbles',
+          texto: 'Fabricados en lata galvanizada de 0,8 mm (48 L cada uno).'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Gráfica frontal y lateral',
+          texto: 'Vinilo impreso y laminado con información educativa por residuo.'
+        }
+      ],
+      especificaciones: {
+        material: 'Acero galvanizado · Cajones lata 0,8 mm',
+        capacidadResumen: '192 litros totales (4 × 48 L)',
+        aperturas: '4 cajones frontales extraíbles'
+      },
+      colores: ['amarillo', 'azul', 'gris', 'morado', 'verde', 'negro'],
+      modelos: [
+        {
+          codigo: 'EM001 · ESTANTE COMPLETO',
+          capacidad: '192 litros totales',
+          medidas: 'Ancho 45 × Alto 180 × Prof. 50 cm',
+          material: 'Acero galvanizado + gráfica laminada',
+          notas: ['Estructura vertical de 4 niveles para espacios reducidos'],
+          imagen: ''
+        },
+        {
+          codigo: 'EM001 · CAJÓN METÁLICO',
+          capacidad: '48 litros c/u (4 unidades)',
+          medidas: 'Ancho 37 × Alto 29 × Prof. 45 cm',
+          material: 'Lata galvanizada 0,8 mm',
+          notas: ['Incluye gráfica frontal impresa y laminada'],
+          imagen: ''
+        }
+      ],
+      destacadoExtra: null,
+      visible: true
+    },
+
+    // ========================================================================
+    // CATEGORÍA: ESPECIALIZADOS (ADICIÓN SERIE CRP)
+    // ========================================================================
+    {
+      id: 'contenedores-pilas-crp',
+      categoria: 'especializados',
+      nombre: 'Contenedores para Pilas Serie CRP',
+      subtitulo: 'Tubos en policarbonato resistente con tapa abatible y base firme.',
+      descripcion:
+        'Puntos limpios tubulares diseñados exclusivamente para la recolección segura de pilas usadas. Su cuerpo transparente de policarbonato permite monitorear el nivel de llenado y personalizar con gráfica adhesiva laminada y logotipo.',
+      ambiente: ['Interior', 'Oficinas', 'Recepciones', 'Comercios'],
+      etiqueta: '9 L · 15 L · 30 L',
+      visualTipo: 'pilas',
+      imagenes: {
+        principal: 'assets/productos/pilas-crp-hero.jpg'
+      },
+      beneficios: [
+        {
+          icono: 'shield',
+          titulo: 'Policarbonato de alta resistencia',
+          texto: 'Cuerpo transparente duradero con base firme antivuelco.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Tapa abatible práctica',
+          texto: 'Facilita el vaciado controlado y seguro del contenido.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Gráfica personalizable',
+          texto: 'Adhesivo laminado con espacio dedicado para logo institucional.'
+        }
+      ],
+      especificaciones: {
+        material: 'Policarbonato resistente · Base firme',
+        capacidadResumen: '9, 15 y 30 L',
+        aperturas: 'Tapa abatible superior · Diámetro 20 cm'
+      },
+      colores: ['transparente', 'rojo', 'negro'],
+      modelos: [
+        {
+          codigo: 'CRP001 · 1er MODELO',
+          capacidad: '9 litros',
+          medidas: 'Ancho 20 × Alto 30 × Prof. 20 cm',
+          material: 'Policarbonato resistente',
+          notas: ['Formato compacto de mesón'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRP002 · 2do MODELO',
+          capacidad: '15 litros',
+          medidas: 'Ancho 20 × Alto 50 × Prof. 20 cm',
+          material: 'Policarbonato resistente',
+          notas: ['Formato intermedio'],
+          imagen: ''
+        },
+        {
+          codigo: 'CRP003 · 3er MODELO',
+          capacidad: '30 litros',
+          medidas: 'Ancho 20 × Alto 100 × Prof. 20 cm',
+          material: 'Policarbonato resistente',
+          notas: ['Columna de piso alta capacidad'],
           imagen: ''
         }
       ],
