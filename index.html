@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resiter — Catálogo de Puntos Limpios 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior de herramientas (solo visible en pantalla, oculta al exportar PDF) -->
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">
+        <span class="toolbar-badge">Resiter 2026</span>
+        <div>
+          <div class="toolbar-title">Catálogo de Puntos Limpios · Editor / Vista PDF</div>
+          <div class="toolbar-subtitle" id="toolbar-counter">Cargando catálogo...</div>
+        </div>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="filter-group" id="category-filters" role="group" aria-label="Filtrar por categoría">
+          <!-- Renderizado dinámicamente desde catalogo-data.js -->
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-ghost" id="btn-toggle-selector">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            Personalizar PDF
+          </button>
+
+          <button type="button" class="btn btn-primary" id="btn-print-pdf">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Descargar / Guardar PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel desplegable para armar un catálogo a medida por cliente -->
+    <div class="selector-drawer" id="selector-drawer">
+      <div class="selector-header">
+        <span>
+          <strong>Modo propuesta a medida:</strong> marca solo los productos que deseas incluir al exportar el PDF (el índice y la numeración se recalculan solos).
+        </span>
+        <div class="selector-quick">
+          <button type="button" id="btn-select-all">Marcar todos</button>
+          <button type="button" id="btn-select-none">Desmarcar todos</button>
+        </div>
+      </div>
+      <div class="selector-grid" id="selector-grid"></div>
+    </div>
+  </header>
+
+  <!-- Escenario de páginas A4 (exactamente como saldrá el PDF) -->
+  <main class="catalog-stage" id="catalog-stage"></main>
+
+  <!-- Datos centralizados y motor de renderizado (100% compatible sin servidor local) -->
+  <script src="catalogo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

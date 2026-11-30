@@ -1,0 +1,1406 @@
+/* ==========================================================================
+   RESITER — Catálogo de Puntos Limpios 2026
+   Sistema de diseño centralizado + Paginación exacta A4 para exportación PDF
+   ========================================================================== */
+
+:root {
+  /* --- Identidad de Marca (Edita aquí para cambiar todo el catálogo) --- */
+  --brand-primary: #0077c0;
+  --brand-primary-dark: #00548a;
+  --brand-primary-soft: #e8f4fc;
+  --brand-navy: #0d233a;
+  --brand-green: #18a558;
+  --brand-green-soft: #e9f8ef;
+
+  /* --- Superficies y Neutros --- */
+  --bg-desk: #dde5ee;
+  --surface-page: #ffffff;
+  --surface-card: #f5f8fc;
+  --surface-subtle: #f8fafc;
+  --border-light: #dce6f0;
+  --border-strong: #bfd2e6;
+
+  /* --- Tipografía --- */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --text-main: #1b2a3d;
+  --text-secondary: #4a5e75;
+  --text-muted: #6f8299;
+
+  /* --- Geometría de Hoja A4 --- */
+  --sheet-width: 210mm;
+  --sheet-height: 297mm;
+  --sheet-pad-x: 13mm;
+  --sheet-pad-y: 11mm;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+/* ==========================================================================
+   Reset Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: var(--bg-desk);
+  line-height: 1.45;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   Barra de Control (Solo pantalla — se oculta automáticamente en PDF)
+   ========================================================================== */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 35, 58, 0.96);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+}
+
+.toolbar-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar-badge {
+  background: var(--brand-primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 5px;
+  text-transform: uppercase;
+}
+
+.toolbar-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.toolbar-subtitle {
+  font-size: 11.5px;
+  color: #9cb6d1;
+}
+
+.toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px;
+  border-radius: 8px;
+}
+
+.filter-btn {
+  border: none;
+  background: transparent;
+  color: #cbd9e8;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.filter-btn.active {
+  background: var(--brand-primary);
+  color: #ffffff;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4eef7;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.btn-ghost.active {
+  background: #ffffff;
+  color: var(--brand-navy);
+}
+
+.btn-primary {
+  background: var(--brand-green);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(24, 165, 88, 0.35);
+}
+
+.btn-primary:hover {
+  background: #14904c;
+  transform: translateY(-1px);
+}
+
+/* Panel lateral / barra desplegable de selección personalizada para clientes */
+.selector-drawer {
+  display: none;
+  max-width: 1160px;
+  margin: 10px auto 2px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.selector-drawer.open {
+  display: block;
+}
+
+.selector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #d6e4f2;
+}
+
+.selector-quick {
+  display: flex;
+  gap: 8px;
+}
+
+.selector-quick button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 6px;
+}
+
+.selector-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #eef5fc;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.selector-item input {
+  accent-color: var(--brand-green);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Contenedor de Hojas A4
+   ========================================================================== */
+.catalog-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 16px 50px;
+}
+
+.sheet {
+  width: var(--sheet-width);
+  height: var(--sheet-height);
+  background: var(--surface-page);
+  box-shadow: 0 12px 38px rgba(13, 35, 58, 0.16);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Logo Resiter (SVG limpio)
+   ========================================================================== */
+.resiter-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.resiter-logo .logo-word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #1c1e21;
+}
+
+.resiter-logo .logo-tagline {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #2c3e50;
+}
+
+.flags-strip {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.flag-pill {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--brand-navy);
+  background: var(--brand-surface, #eef4fa);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  padding: 1.5px 4.5px;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   HOJA 1 — PORTADA
+   ========================================================================== */
+.sheet-cover {
+  display: grid;
+  grid-template-columns: 1fr 56mm;
+  background: #ffffff;
+}
+
+.cover-main {
+  position: relative;
+  background: linear-gradient(155deg, #0077c0 0%, #005b96 58%, #09355c 100%);
+  color: #ffffff;
+  padding: 0 14mm 18mm 15mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Patrón geométrico sutil de fondo en portada */
+.cover-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 85% 22%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 15% 88%, rgba(24, 165, 88, 0.25) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.cover-bg-illustration {
+  position: absolute;
+  right: -12mm;
+  bottom: 24mm;
+  width: 118mm;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.cover-logo-badge {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  width: 68mm;
+  padding: 9mm 7mm 8mm;
+  border-radius: 0 0 34mm 34mm;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 10mm;
+}
+
+.cover-headline-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  margin-bottom: 16mm;
+}
+
+.cover-kicker {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  margin-bottom: 7mm;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: 27pt;
+  font-weight: 900;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 6mm;
+}
+
+.cover-zone {
+  font-family: var(--font-display);
+  font-size: 16pt;
+  font-weight: 600;
+  color: #c7e7ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cover-zone::before {
+  content: '';
+  width: 24px;
+  height: 3px;
+  background: var(--brand-green);
+  border-radius: 2px;
+}
+
+.cover-footer-company {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 5mm;
+  font-size: 10pt;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.cover-side {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 12mm 6mm;
+}
+
+.cover-side::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4mm;
+  background: linear-gradient(180deg, var(--brand-primary) 0%, var(--brand-green) 100%);
+}
+
+.cover-vertical-slogan {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 13pt;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #9aaabb;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ==========================================================================
+   HOJA 2 — INTRODUCCIÓN, PILARES Y CONTACTO
+   ========================================================================== */
+.sheet-intro {
+  display: grid;
+  grid-template-columns: 106mm 1fr;
+}
+
+.intro-left {
+  background: linear-gradient(175deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%);
+  color: #ffffff;
+  padding: 14mm 10mm 14mm 11mm;
+  display: grid;
+  grid-template-columns: 18mm 1fr;
+  gap: 6mm;
+}
+
+.intro-vertical-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-vertical-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 16.5pt;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.intro-vertical-title span {
+  font-weight: 400;
+  font-size: 11.5pt;
+  color: #b7e0ff;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5.5mm;
+}
+
+.intro-recycle-icon {
+  width: 24mm;
+  height: 24mm;
+  color: #ffffff;
+  margin-bottom: 2mm;
+}
+
+.intro-copy p {
+  font-size: 9.6pt;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.94);
+  text-align: left;
+}
+
+.intro-right {
+  padding: 11mm 11mm 12mm 11mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.intro-top-logo {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6mm 5mm;
+  margin: 6mm 0;
+}
+
+.pillar-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 5mm 4mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3mm;
+}
+
+.pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pillar-title {
+  font-family: var(--font-display);
+  font-size: 8.3pt;
+  font-weight: 800;
+  color: var(--brand-navy);
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.contact-box {
+  background: linear-gradient(135deg, var(--brand-primary-soft) 0%, #f4faff 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 6mm 6.5mm;
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: 16pt;
+  font-weight: 900;
+  color: var(--brand-navy);
+  margin-bottom: 2px;
+}
+
+.contact-sub {
+  display: inline-block;
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-size: 8.5pt;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 4.5mm;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9.2pt;
+  color: var(--text-main);
+}
+
+.contact-item strong {
+  color: var(--brand-navy);
+}
+
+.contact-mail-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   HOJA 3 — ÍNDICE AUTOMÁTICO DEL CATÁLOGO
+   ========================================================================== */
+.sheet-toc {
+  padding: var(--sheet-pad-y) var(--sheet-pad-x);
+  justify-content: space-between;
+}
+
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--brand-primary);
+  padding-bottom: 5mm;
+  margin-bottom: 6mm;
+}
+
+.toc-eyebrow {
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand-primary);
+  margin-bottom: 2px;
+}
+
+.toc-title {
+  font-family: var(--font-display);
+  font-size: 20pt;
+  font-weight: 900;
+  color: var(--brand-navy);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6mm;
+  flex: 1;
+}
+
+.toc-category {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 5mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-cat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3.5mm;
+  padding-bottom: 2.5mm;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.toc-cat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--brand-primary);
+}
+
+.toc-cat-title {
+  font-family: var(--font-display);
+  font-size: 10.5pt;
+  font-weight: 800;
+  color: var(--brand-navy);
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2.3mm;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9pt;
+}
+
+.toc-item-name {
+  font-weight: 600;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.toc-item-name:hover {
+  color: var(--brand-primary);
+}
+
+.toc-item-meta {
+  font-size: 7.8pt;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted #c5d3e0;
+  margin: 0 4px;
+}
+
+.toc-page {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 8.8pt;
+  color: var(--brand-primary);
+}
+
+/* Leyenda de colores de reciclaje NCh 3322 */
+.toc-legend {
+  margin-top: 6mm;
+  background: var(--brand-primary-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 4mm 5mm;
+}
+
+.toc-legend-title {
+  font-family: var(--font-display);
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: var(--brand-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2.5mm;
+}
+
+.toc-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4mm 6mm;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8pt;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   HOJAS DE PRODUCTO — PLANTILLA UNIFICADA
+   ========================================================================== */
+.sheet-product {
+  padding: 0 var(--sheet-pad-x) 8mm;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Encabezado superior estilo Resiter */
+.product-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  margin: 0 calc(var(--sheet-pad-x) * -1) 5.5mm;
+  padding: 0 var(--sheet-pad-x) 0 0;
+  min-height: 23mm;
+  position: relative;
+}
+
+.product-banner {
+  background: linear-gradient(90deg, var(--brand-primary-dark) 0%, var(--brand-primary) 100%);
+  color: #ffffff;
+  padding: 4.5mm 10mm 4.5mm var(--sheet-pad-x);
+  border-radius: 0 0 18px 0;
+  max-width: 148mm;
+  box-shadow: 0 4px 14px rgba(0, 119, 192, 0.22);
+}
+
+.product-cat-pill {
+  display: inline-block;
+  font-size: 7.4pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #bce4ff;
+  margin-bottom: 1.5mm;
+}
+
+.product-title {
+  font-family: var(--font-display);
+  font-size: 16.5pt;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.product-header-logo {
+  padding-top: 4.5mm;
+}
+
+/* Banda Hero: Imagen + Descripción + Beneficios */
+.product-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 6mm;
+  margin-bottom: 5mm;
+  align-items: stretch;
+}
+
+.hero-visual-box {
+  background: linear-gradient(180deg, #f3f8fc 0%, #e7f0f8 100%);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  min-height: 62mm;
+  max-height: 76mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4mm;
+}
+
+.hero-visual-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hero-tag-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--brand-green);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 7.4pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  z-index: 2;
+}
+
+.photo-slot-hint {
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  background: rgba(13, 35, 58, 0.72);
+  color: #ffffff;
+  font-size: 7pt;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.hero-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3mm;
+}
+
+.product-subtitle {
+  font-family: var(--font-display);
+  font-size: 11.8pt;
+  font-weight: 800;
+  color: var(--brand-primary-dark);
+  line-height: 1.25;
+}
+
+.product-desc {
+  font-size: 8.6pt;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.env-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.env-tag {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary-dark);
+  border: 1px solid #cce3f5;
+  font-size: 7.4pt;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+  margin-top: 1mm;
+}
+
+.benefit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 2.2mm 3mm;
+}
+
+.benefit-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.benefit-text {
+  font-size: 8pt;
+  line-height: 1.32;
+  color: var(--text-secondary);
+}
+
+.benefit-text strong {
+  display: block;
+  color: var(--brand-navy);
+  font-family: var(--font-display);
+  font-size: 8.3pt;
+  margin-bottom: 1px;
+}
+
+/* Banda de Especificaciones Técnicas Generales */
+.specs-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--surface-card);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  margin-bottom: 5.5mm;
+  overflow: hidden;
+}
+
+.spec-cell {
+  padding: 3.5mm 3.5mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5mm;
+  position: relative;
+}
+
+.spec-cell:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: var(--border-light);
+}
+
+.spec-label {
+  font-family: var(--font-display);
+  font-size: 7.4pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-primary);
+}
+
+.spec-value {
+  font-size: 8.2pt;
+  font-weight: 600;
+  color: var(--brand-navy);
+  line-height: 1.3;
+}
+
+/* Swatches de colores estandarizados */
+.swatches-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 1px;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(13, 35, 58, 0.22);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.swatch-sm {
+  width: 11px;
+  height: 11px;
+}
+
+/* Sección Modelos Disponibles */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4mm;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: var(--border-strong);
+}
+
+.section-divider span {
+  font-family: var(--font-display);
+  font-size: 9.5pt;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand-navy);
+}
+
+.models-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.models-grid {
+  display: grid;
+  gap: 4mm;
+  flex: 1;
+}
+
+.models-grid[data-count='1'] {
+  grid-template-columns: 1fr;
+}
+
+.models-grid[data-count='2'] {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.models-grid[data-count='3'] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.models-grid[data-count='4'] {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.models-grid[data-count='5'] {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2.8mm;
+}
+
+.models-grid[data-count='6'] {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.5mm;
+}
+
+.model-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 3.5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2.5mm;
+}
+
+/* Layout horizontal elegante cuando el producto tiene 1 modelo único */
+.models-grid[data-count='1'] .model-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 7mm;
+  padding: 5mm 6mm;
+  background: var(--surface-subtle);
+}
+
+.models-grid[data-count='1'] .model-thumb {
+  width: 58mm;
+  height: 44mm;
+  flex-shrink: 0;
+}
+
+.models-grid[data-count='1'] .model-body {
+  flex: 1;
+}
+
+.model-thumb {
+  height: 30mm;
+  background: var(--surface-card);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2mm;
+}
+
+.models-grid[data-count='5'] .model-thumb {
+  height: 24mm;
+}
+
+.models-grid[data-count='6'] .model-thumb {
+  height: 20mm;
+}
+
+.model-thumb img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.model-code-pill {
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 8.2pt;
+  font-weight: 800;
+  text-align: center;
+  padding: 3px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.models-grid[data-count='5'] .model-code-pill {
+  font-size: 7.4pt;
+  padding: 2.5px 4px;
+}
+
+.models-grid[data-count='1'] .model-code-pill {
+  display: inline-block;
+  margin-bottom: 2.5mm;
+  padding: 3.5px 12px;
+}
+
+.model-specs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+  font-size: 7.8pt;
+  color: var(--text-secondary);
+}
+
+.models-grid[data-count='5'] .model-specs {
+  font-size: 7.1pt;
+}
+
+.model-specs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  line-height: 1.3;
+}
+
+.model-specs li::before {
+  content: '•';
+  color: var(--brand-primary);
+  font-weight: 900;
+}
+
+.model-specs strong {
+  color: var(--brand-navy);
+}
+
+/* Bloque destacado adicional opcional (ej. "Arma tu propio Punto Limpio") */
+.extra-callout {
+  margin-top: 4mm;
+  background: linear-gradient(90deg, var(--brand-green-soft) 0%, #f4fbf7 100%);
+  border: 1px solid #bce4cc;
+  border-left: 4px solid var(--brand-green);
+  border-radius: var(--radius-sm);
+  padding: 3.2mm 4.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+.extra-callout-title {
+  font-family: var(--font-display);
+  font-size: 8.8pt;
+  font-weight: 800;
+  color: #0e5a31;
+  margin-bottom: 1mm;
+}
+
+.extra-callout-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 6mm;
+  list-style: none;
+  font-size: 7.9pt;
+  color: #1f4d34;
+}
+
+.extra-callout-list li::before {
+  content: '✓ ';
+  color: var(--brand-green);
+  font-weight: 900;
+}
+
+/* Pie de Página Uniforme */
+.sheet-footer {
+  margin-top: auto;
+  padding-top: 3.5mm;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7.5pt;
+  color: var(--text-muted);
+}
+
+.sheet-footer strong {
+  color: var(--brand-navy);
+}
+
+.sheet-page-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+/* ==========================================================================
+   HOJA FINAL — CONTRAPORTADA
+   ========================================================================== */
+.sheet-backcover {
+  background: linear-gradient(160deg, var(--brand-primary) 0%, var(--brand-primary-dark) 75%, var(--brand-navy) 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20mm;
+  position: relative;
+}
+
+.backcover-card {
+  background: #ffffff;
+  padding: 12mm 16mm;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  margin-bottom: 14mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.backcover-slogan-top {
+  font-family: var(--font-display);
+  font-size: 24pt;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2mm;
+}
+
+.backcover-slogan-bottom {
+  font-family: var(--font-display);
+  font-size: 20pt;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cdeaff;
+  margin-bottom: 16mm;
+}
+
+.backcover-contacts {
+  display: flex;
+  gap: 8mm;
+  flex-wrap: wrap;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  padding-top: 8mm;
+  font-size: 9.5pt;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN / EXPORTACIÓN PDF (@media print)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print,
+  .toolbar,
+  .photo-slot-hint {
+    display: none !important;
+  }
+
+  .catalog-stage {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+/* Responsivo básico en pantallas angostas */
+@media screen and (max-width: 860px) {
+  .catalog-stage {
+    overflow-x: auto;
+    align-items: flex-start;
+  }
+}
