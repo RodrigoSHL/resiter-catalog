@@ -869,7 +869,7 @@ img {
 }
 
 .hero-visual-box {
-  background: linear-gradient(180deg, #f3f8fc 0%, #e7f0f8 100%);
+  background: #ffffff;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -879,14 +879,14 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4mm;
+  padding: 3mm;
 }
 
 .hero-visual-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
+  object-fit: contain;
+  border-radius: 6px;
 }
 
 .hero-tag-badge {
@@ -1183,13 +1183,14 @@ img {
 
 .model-thumb {
   height: 30mm;
-  background: var(--surface-card);
+  background: #ffffff;
+  border: 1px solid #edf2f7;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 2mm;
+  padding: 1.5mm;
 }
 
 .models-grid[data-count='5'] .model-thumb {

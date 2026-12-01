@@ -174,7 +174,7 @@ window.CATALOGO_DATA = {
           medidas: '60 × 30 × 50 cm',
           material: 'Plástico (PP)',
           notas: [],
-          imagen: ''
+          imagen: 'assets/productos/ciclo-pro-50.jpg'
         },
         {
           codigo: 'CICLO PRO 100',
@@ -182,7 +182,7 @@ window.CATALOGO_DATA = {
           medidas: '77 × 38 × 65 cm',
           material: 'Plástico (PP)',
           notas: [],
-          imagen: ''
+          imagen: 'assets/productos/ciclo-pro-100.jpg'
         },
         {
           codigo: 'CICLO PRO 240',
@@ -190,7 +190,7 @@ window.CATALOGO_DATA = {
           medidas: '110 × 50 × 70 cm',
           material: 'Plástico (PP)',
           notas: [],
-          imagen: ''
+          imagen: 'assets/productos/ciclo-pro-240.jpg'
         },
         {
           codigo: 'CICLO PRO TRIPLE',
@@ -198,7 +198,7 @@ window.CATALOGO_DATA = {
           medidas: '100 × 40 × 85 cm',
           material: 'Plástico (PP)',
           notas: ['Estación integrada 3 fracciones'],
-          imagen: ''
+          imagen: 'assets/productos/ciclo-pro-triple.jpg'
         }
       ],
       destacadoExtra: null,
@@ -248,7 +248,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 71 cm · Ancho: 29 cm · Prof.: 39 cm',
           material: 'Cuerpo LDPE / Tapa PP',
           notas: ['Estampado frontal incluido según residuo', 'Compatible con soporte metálico 3 o 4 cuerpos'],
-          imagen: ''
+          imagen: 'assets/productos/eco-flow-53.jpg'
         }
       ],
       destacadoExtra: {
@@ -307,7 +307,7 @@ window.CATALOGO_DATA = {
           notas: [
             'Disponible para Vidrios, Plásticos, Papel y Cartón, Latas, Tetrapak, Orgánicos, Pilas, Electrónicos y Basura'
           ],
-          imagen: ''
+          imagen: 'assets/productos/ciclo-one-60.jpg'
         }
       ],
       destacadoExtra: null,
@@ -357,7 +357,7 @@ window.CATALOGO_DATA = {
           medidas: 'Formato alto gran capacidad',
           material: 'HDPE',
           notas: ['Incluye letrero superior de señalética', 'Tapa a elección'],
-          imagen: ''
+          imagen: 'assets/productos/circularis-120.jpg'
         },
         {
           codigo: '87 L / CON LETRERO',
@@ -365,7 +365,7 @@ window.CATALOGO_DATA = {
           medidas: 'Formato esbelto estándar',
           material: 'HDPE',
           notas: ['Incluye letrero superior de señalética', 'Tapa a elección'],
-          imagen: ''
+          imagen: 'assets/productos/circularis-87-letrero.jpg'
         },
         {
           codigo: '87 L / SIN LETRERO',
@@ -373,7 +373,7 @@ window.CATALOGO_DATA = {
           medidas: 'Formato esbelto compacto',
           material: 'HDPE',
           notas: ['Ideal bajo mesones o con señalética mural'],
-          imagen: ''
+          imagen: 'assets/productos/circularis-87-sin.jpg'
         }
       ],
       destacadoExtra: null,
@@ -423,7 +423,7 @@ window.CATALOGO_DATA = {
           medidas: '77 × 40 × 40 cm',
           material: 'Acero calibre 18',
           notas: ['Formato rectangular modular para islas lineales'],
-          imagen: ''
+          imagen: 'assets/productos/spectrum-cubo.jpg'
         },
         {
           codigo: 'SPECTRUM ELIPSE',
@@ -431,7 +431,7 @@ window.CATALOGO_DATA = {
           medidas: '77 × 40 × 40 cm',
           material: 'Acero calibre 18',
           notas: ['Formato curvo ideal para remates o islas dobles/cuádruples'],
-          imagen: ''
+          imagen: 'assets/productos/spectrum-elipse.jpg'
         }
       ],
       destacadoExtra: null,
@@ -481,7 +481,7 @@ window.CATALOGO_DATA = {
           medidas: '37 × 20 × 32 cm',
           material: 'PP IML símil acero',
           notas: ['Apertura a pedal'],
-          imagen: ''
+          imagen: 'assets/productos/metalizado-pedal.jpg'
         },
         {
           codigo: 'PEDAL 22 L',
@@ -489,7 +489,7 @@ window.CATALOGO_DATA = {
           medidas: '48 × 26 × 40 cm',
           material: 'PP IML símil acero',
           notas: ['Apertura a pedal'],
-          imagen: ''
+          imagen: 'assets/productos/metalizado-pedal.jpg'
         },
         {
           codigo: 'PEDAL 44 L',
@@ -497,7 +497,7 @@ window.CATALOGO_DATA = {
           medidas: '61 × 32 × 50 cm',
           material: 'PP IML símil acero',
           notas: ['Apertura a pedal'],
-          imagen: ''
+          imagen: 'assets/productos/metalizado-pedal.jpg'
         },
         {
           codigo: 'VAIVÉN 10 L',
@@ -505,7 +505,7 @@ window.CATALOGO_DATA = {
           medidas: '36 × 19 × 26 cm',
           material: 'PP IML símil acero',
           notas: ['Tapa vaivén'],
-          imagen: ''
+          imagen: 'assets/productos/metalizado-vaiven.jpg'
         },
         {
           codigo: 'VAIVÉN 26 L',
@@ -513,7 +513,7 @@ window.CATALOGO_DATA = {
           medidas: '50 × 26 × 35 cm',
           material: 'PP IML símil acero',
           notas: ['Tapa vaivén'],
-          imagen: ''
+          imagen: 'assets/productos/metalizado-vaiven.jpg'
         },
         {
           codigo: 'VAIVÉN 53 L',
@@ -521,7 +521,7 @@ window.CATALOGO_DATA = {
           medidas: '64 × 32 × 44 cm',
           material: 'PP IML símil acero',
           notas: ['Tapa vaivén'],
-          imagen: ''
+          imagen: 'assets/productos/metalizado-vaiven.jpg'
         }
       ],
       destacadoExtra: {
@@ -581,7 +581,7 @@ window.CATALOGO_DATA = {
             'Protección con burlete de goma en tapas',
             'Movilidad mediante 4 ruedas'
           ],
-          imagen: ''
+          imagen: 'assets/productos/estacion-3-iso.jpg'
         }
       ],
       destacadoExtra: null,
@@ -637,7 +637,7 @@ window.CATALOGO_DATA = {
             'Cuerpo desmontable en 3 piezas para vaciado rápido',
             'Espacio dedicado para gráfica institucional'
           ],
-          imagen: ''
+          imagen: 'assets/productos/botella-despiece.jpg'
         }
       ],
       destacadoExtra: null,
@@ -687,7 +687,7 @@ window.CATALOGO_DATA = {
           medidas: '32 × 24 × 33 cm',
           material: 'HDPE (35% reciclado)',
           notas: ['Origen: Canadá', 'Cuerpo completo en color'],
-          imagen: ''
+          imagen: 'assets/productos/apilable-20.jpg'
         },
         {
           codigo: 'EASYMAX 35 L',
@@ -695,7 +695,7 @@ window.CATALOGO_DATA = {
           medidas: '41 × 40 × 39 cm',
           material: 'PP (70% reciclado)',
           notas: ['Origen: Italia', 'Tapa en color diferenciador'],
-          imagen: ''
+          imagen: 'assets/productos/easymax-35.jpg'
         },
         {
           codigo: 'EASYMAX 45 L',
@@ -703,7 +703,7 @@ window.CATALOGO_DATA = {
           medidas: '50 × 40 × 39 cm',
           material: 'PP (70% reciclado)',
           notas: ['Origen: Italia', 'Tapa en color diferenciador'],
-          imagen: ''
+          imagen: 'assets/productos/easymax-45.jpg'
         },
         {
           codigo: 'EASY TROLLEY 45 L',
@@ -711,7 +711,7 @@ window.CATALOGO_DATA = {
           medidas: '48 × 40 × 49 cm',
           material: 'PP (70% reciclado)',
           notas: ['Origen: Italia', 'Con ruedas integradas en la base'],
-          imagen: ''
+          imagen: 'assets/productos/easy-trolley-45.jpg'
         }
       ],
       destacadoExtra: null,
@@ -765,7 +765,7 @@ window.CATALOGO_DATA = {
             'Velcro lateral de 30 × 3 cm para unir el set completo',
             'Opción de personalización con logo institucional'
           ],
-          imagen: ''
+          imagen: 'assets/productos/set-bolsas-detalle.jpg'
         }
       ],
       destacadoExtra: null,
@@ -815,7 +815,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 40 cm · Diámetro: 24 cm',
           material: 'Policarbonato (extremos Duratec)',
           notas: ['Ideal para mesones y recepciones'],
-          imagen: ''
+          imagen: 'assets/productos/cthru-5.jpg'
         },
         {
           codigo: 'C-THRU 10 LITROS',
@@ -823,7 +823,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 65 cm · Diámetro: 24 cm',
           material: 'Policarbonato (extremos Duratec)',
           notas: ['Cuerpo transparente cilíndrico'],
-          imagen: ''
+          imagen: 'assets/productos/cthru-10.jpg'
         },
         {
           codigo: 'C-THRU 15 LITROS',
@@ -831,7 +831,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 90 cm · Diámetro: 24 cm',
           material: 'Policarbonato (extremos Duratec)',
           notas: ['Alta capacidad para puntos de alto tráfico'],
-          imagen: ''
+          imagen: 'assets/productos/cthru-15.jpg'
         },
         {
           codigo: 'CONTENEDOR 8 L',
@@ -839,7 +839,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 28 cm · Ancho: 23 cm · Prof.: 21 cm',
           material: 'PEAD',
           notas: ['Con manilla para fácil traslado'],
-          imagen: ''
+          imagen: 'assets/productos/pilas-8l.jpg'
         }
       ],
       destacadoExtra: null,
@@ -892,7 +892,7 @@ window.CATALOGO_DATA = {
           medidas: '93 × 50 × 55 cm',
           material: 'HDPE',
           notas: ['2 ruedas'],
-          imagen: ''
+          imagen: 'assets/productos/mobicolor-120.jpg'
         },
         {
           codigo: '240 L',
@@ -900,7 +900,7 @@ window.CATALOGO_DATA = {
           medidas: '106 × 58 × 74 cm',
           material: 'HDPE',
           notas: ['2 ruedas'],
-          imagen: ''
+          imagen: 'assets/productos/mobicolor-240.jpg'
         },
         {
           codigo: '360 L',
@@ -908,7 +908,7 @@ window.CATALOGO_DATA = {
           medidas: '111 × 59 × 88 cm',
           material: 'HDPE',
           notas: ['2 ruedas'],
-          imagen: ''
+          imagen: 'assets/productos/mobicolor-360.jpg'
         },
         {
           codigo: '770 L',
@@ -916,7 +916,7 @@ window.CATALOGO_DATA = {
           medidas: '137 × 135 × 77 cm',
           material: 'HDPE',
           notas: ['4 ruedas'],
-          imagen: ''
+          imagen: 'assets/productos/mobicolor-770.jpg'
         },
         {
           codigo: '1100 L',
@@ -924,7 +924,7 @@ window.CATALOGO_DATA = {
           medidas: '136 × 138 × 109 cm',
           material: 'HDPE',
           notas: ['4 ruedas'],
-          imagen: ''
+          imagen: 'assets/productos/mobicolor-1100.jpg'
         }
       ],
       destacadoExtra: {
@@ -984,7 +984,7 @@ window.CATALOGO_DATA = {
             'Opción de incorporar pedal de apertura',
             'Base amplia diseñada para retención de lixiviados'
           ],
-          imagen: ''
+          imagen: 'assets/productos/rotoglobe-fracciones.jpg'
         }
       ],
       destacadoExtra: null,
@@ -1037,7 +1037,7 @@ window.CATALOGO_DATA = {
           medidas: '35 × 42 × 19 cm',
           material: 'Durapol',
           notas: ['Fijación en poste o pared'],
-          imagen: ''
+          imagen: 'assets/productos/mascotas-dispensador.jpg'
         },
         {
           codigo: 'CONTENEDOR 35 L',
@@ -1045,7 +1045,7 @@ window.CATALOGO_DATA = {
           medidas: '114 × 44 × 35 cm (verificar ficha)',
           material: 'Durapol',
           notas: ['Colores: verde, rojo, negro'],
-          imagen: ''
+          imagen: 'assets/productos/mascotas-35l.jpg'
         },
         {
           codigo: 'SEÑALÉTICA COMPLETA',
@@ -1053,7 +1053,7 @@ window.CATALOGO_DATA = {
           medidas: 'Con poste de acero incluido',
           material: 'Durapol + Acero',
           notas: ['Incluye señal reglamentaria'],
-          imagen: ''
+          imagen: 'assets/productos/mascotas-senal1.jpg'
         },
         {
           codigo: 'SEÑALÉTICA II',
@@ -1061,7 +1061,7 @@ window.CATALOGO_DATA = {
           medidas: 'Con poste de acero incluido',
           material: 'Durapol + Acero',
           notas: ['Incluye señal reglamentaria'],
-          imagen: ''
+          imagen: 'assets/productos/mascotas-senal2.jpg'
         }
       ],
       destacadoExtra: null,
@@ -1111,7 +1111,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 118 cm · Ancho: 75 cm · Prof.: 92 cm',
           material: 'Durapol',
           notas: ['Contenedor interno metálico'],
-          imagen: ''
+          imagen: 'assets/productos/animal-delfin.jpg'
         },
         {
           codigo: 'OSO',
@@ -1119,7 +1119,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 94 cm · Ancho: 76 cm · Prof.: 74 cm',
           material: 'Durapol',
           notas: ['Contenedor interno metálico'],
-          imagen: ''
+          imagen: 'assets/productos/animal-oso.jpg'
         },
         {
           codigo: 'RANA',
@@ -1127,7 +1127,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 87 cm · Ancho: 74 cm · Prof.: 79 cm',
           material: 'Durapol',
           notas: ['Contenedor interno metálico'],
-          imagen: ''
+          imagen: 'assets/productos/animal-rana.jpg'
         }
       ],
       destacadoExtra: null,
@@ -1177,7 +1177,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 53 cm · Ancho: 19 cm · Prof.: 12 cm',
           material: 'Durapol y revestimiento acero inox.',
           notas: ['Fijación en muro o poste'],
-          imagen: ''
+          imagen: 'assets/productos/cig-a1.jpg'
         },
         {
           codigo: 'CIG-B1 · ESTÁNDAR',
@@ -1185,7 +1185,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 103 cm · Ancho: 27 cm · Prof.: 21 cm',
           material: 'Durapol y revestimiento acero inox.',
           notas: ['Columna de piso de alta capacidad'],
-          imagen: ''
+          imagen: 'assets/productos/cig-b1.jpg'
         },
         {
           codigo: 'CIG-C1 · PREMIUM',
@@ -1193,7 +1193,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 94 cm · Ancho: 76 cm · Prof.: 74 cm',
           material: 'Cuerpo y revestimiento de acero',
           notas: ['Diseño arquitectónico de pie'],
-          imagen: ''
+          imagen: 'assets/productos/cig-c1.jpg'
         }
       ],
       destacadoExtra: null,
@@ -1243,7 +1243,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 81 cm · Ancho: 48 cm · Prof.: 36 cm',
           material: 'HDPE',
           notas: ['Fijable en poste o pared', 'Ideal para espacios reducidos'],
-          imagen: ''
+          imagen: 'assets/productos/ext-d50.jpg'
         },
         {
           codigo: 'S-50 · SANTIAGO',
@@ -1251,7 +1251,7 @@ window.CATALOGO_DATA = {
           medidas: 'Arco: 90 cm · Tambor: 64 cm · Diám.: 38 cm',
           material: 'Acero',
           notas: ['Ideal para punto verde y alto tránsito'],
-          imagen: ''
+          imagen: 'assets/productos/ext-s50.jpg'
         },
         {
           codigo: 'C-180 · C-THRU 180',
@@ -1259,7 +1259,7 @@ window.CATALOGO_DATA = {
           medidas: 'Alto: 98 cm · Diámetro: 58 cm',
           material: 'Durapol y policarbonato',
           notas: ['Cuerpo transparente', 'Abertura única o triple'],
-          imagen: ''
+          imagen: 'assets/productos/ext-c180.jpg'
         },
         {
           codigo: 'E-136 · EURO',
@@ -1267,7 +1267,7 @@ window.CATALOGO_DATA = {
           medidas: 'Arco: 115 cm · Tambor: 58 cm · Prof.: 40 cm',
           material: 'LDPE',
           notas: ['Puerta frontal para vaciado sencillo'],
-          imagen: ''
+          imagen: 'assets/productos/ext-e136.jpg'
         }
       ],
       destacadoExtra: null,
@@ -1320,7 +1320,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 50 × Alto 90 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/cra001.jpg'
         },
         {
           codigo: 'CRA002 · 2 CUERPOS',
@@ -1328,7 +1328,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 75 × Alto 90 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/cra002.jpg'
         },
         {
           codigo: 'CRA003 · 3 CUERPOS',
@@ -1336,7 +1336,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 100 × Alto 90 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Producto destacado', 'Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/metalico-tipo-a-hero.jpg'
         },
         {
           codigo: 'CRA004 · 4 CUERPOS',
@@ -1344,7 +1344,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 150 × Alto 90 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/cra004.jpg'
         },
         {
           codigo: 'CRA005 · 5 CUERPOS',
@@ -1352,7 +1352,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 200 × Alto 90 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/cra005.jpg'
         }
       ],
       destacadoExtra: {
@@ -1409,7 +1409,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 50 × Alto 90/100 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crb001.jpg'
         },
         {
           codigo: 'CRB002 · 2 CUERPOS',
@@ -1417,7 +1417,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 75 × Alto 90/100 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crb002.jpg'
         },
         {
           codigo: 'CRB003 · 3 CUERPOS',
@@ -1425,7 +1425,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 100 × Alto 90/100 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Producto destacado', 'Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/metalico-tipo-b-hero.jpg'
         },
         {
           codigo: 'CRB004 · 4 CUERPOS',
@@ -1433,7 +1433,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 150 × Alto 90/100 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crb004.jpg'
         },
         {
           codigo: 'CRB005 · 5 CUERPOS',
@@ -1441,7 +1441,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 200 × Alto 90/100 × Prof. 45 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crb005.jpg'
         }
       ],
       destacadoExtra: {
@@ -1498,7 +1498,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 45 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Teja asfáltica',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crc001.jpg'
         },
         {
           codigo: 'CRC002 · 2 CUERPOS',
@@ -1506,7 +1506,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 75 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Teja asfáltica',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crc002.jpg'
         },
         {
           codigo: 'CRC003 · 3 CUERPOS',
@@ -1514,7 +1514,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 100 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Teja asfáltica',
           notas: ['Producto destacado', 'Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/metalico-tipo-c-hero.jpg'
         },
         {
           codigo: 'CRC004 · 4 CUERPOS',
@@ -1522,7 +1522,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 150 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Teja asfáltica',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crc004.jpg'
         },
         {
           codigo: 'CRC005 · 5 CUERPOS',
@@ -1530,7 +1530,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 200 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Teja asfáltica',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crc005.jpg'
         }
       ],
       destacadoExtra: {
@@ -1583,7 +1583,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 45 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Techo Eco',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crd001.jpg'
         },
         {
           codigo: 'CRD002 · 2 CUERPOS',
@@ -1591,7 +1591,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 75 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Techo Eco',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crd002.jpg'
         },
         {
           codigo: 'CRD003 · 3 CUERPOS',
@@ -1599,7 +1599,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 100 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Techo Eco',
           notas: ['Producto destacado', 'Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crd004.jpg'
         },
         {
           codigo: 'CRD004 · 4 CUERPOS',
@@ -1607,7 +1607,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 150 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Techo Eco',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crd004.jpg'
         },
         {
           codigo: 'CRD005 · 5 CUERPOS',
@@ -1615,7 +1615,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 200 × Alto 90/200 × Prof. 45 cm',
           material: 'Acero galv. + Techo Eco',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crd005.jpg'
         }
       ],
       destacadoExtra: {
@@ -1668,7 +1668,7 @@ window.CATALOGO_DATA = {
           medidas: '100 × 120 × 80 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crm001.jpg'
         },
         {
           codigo: 'CRM002 · 2 CUERPOS',
@@ -1676,7 +1676,7 @@ window.CATALOGO_DATA = {
           medidas: '200 × 120 × 80 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crm002.jpg'
         },
         {
           codigo: 'CRM003 · 3 CUERPOS',
@@ -1684,7 +1684,7 @@ window.CATALOGO_DATA = {
           medidas: '300 × 120 × 80 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crm003.jpg'
         },
         {
           codigo: 'CRM004 · 4 CUERPOS',
@@ -1692,7 +1692,7 @@ window.CATALOGO_DATA = {
           medidas: '400 × 120 × 80 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crm004.jpg'
         },
         {
           codigo: 'CRM005 · 5 CUERPOS',
@@ -1700,7 +1700,7 @@ window.CATALOGO_DATA = {
           medidas: '500 × 120 × 80 cm',
           material: 'Acero galvanizado',
           notas: ['Producto destacado · 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/revestimiento-crm-hero.jpg'
         },
         {
           codigo: 'CRM006 · 6 CUERPOS',
@@ -1708,7 +1708,7 @@ window.CATALOGO_DATA = {
           medidas: '600 × 120 × 80 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 20 × 20 cm'],
-          imagen: ''
+          imagen: 'assets/productos/crm006.jpg'
         }
       ],
       destacadoExtra: null,
@@ -1758,7 +1758,7 @@ window.CATALOGO_DATA = {
           medidas: '100 × 200 × 100 cm',
           material: 'Acero galv. + Teja',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/alfa-1.jpg'
         },
         {
           codigo: 'CRGA002 · 2 CUERPOS',
@@ -1766,7 +1766,7 @@ window.CATALOGO_DATA = {
           medidas: '200 × 200 × 100 cm',
           material: 'Acero galv. + Teja',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/alfa-2.jpg'
         },
         {
           codigo: 'CRGA003 · 3 CUERPOS',
@@ -1774,7 +1774,7 @@ window.CATALOGO_DATA = {
           medidas: '300 × 200 × 100 cm',
           material: 'Acero galv. + Teja',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/alfa-3.jpg'
         },
         {
           codigo: 'CRGA004 · 4 CUERPOS',
@@ -1782,7 +1782,7 @@ window.CATALOGO_DATA = {
           medidas: '400 × 200 × 100 cm',
           material: 'Acero galv. + Teja',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/alfa-4.jpg'
         },
         {
           codigo: 'CRGA005 · 5 CUERPOS',
@@ -1790,7 +1790,7 @@ window.CATALOGO_DATA = {
           medidas: '500 × 200 × 100 cm',
           material: 'Acero galv. + Teja',
           notas: ['Producto destacado · 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/modelo-alfa-hero.jpg'
         },
         {
           codigo: 'CRGA006 · 6 CUERPOS',
@@ -1798,7 +1798,7 @@ window.CATALOGO_DATA = {
           medidas: '600 × 200 × 100 cm',
           material: 'Acero galv. + Teja',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/alfa-6.jpg'
         }
       ],
       destacadoExtra: null,
@@ -1848,7 +1848,7 @@ window.CATALOGO_DATA = {
           medidas: '100 × 200 × 100 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/beta-1.jpg'
         },
         {
           codigo: 'BETA 2 CUERPOS (CRGA002)',
@@ -1856,7 +1856,7 @@ window.CATALOGO_DATA = {
           medidas: '200 × 200 × 100 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/beta-2.jpg'
         },
         {
           codigo: 'BETA 3 CUERPOS (CRGA003)',
@@ -1864,7 +1864,7 @@ window.CATALOGO_DATA = {
           medidas: '300 × 200 × 100 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/beta-3.jpg'
         },
         {
           codigo: 'BETA 4 CUERPOS (CRGA004)',
@@ -1872,7 +1872,7 @@ window.CATALOGO_DATA = {
           medidas: '400 × 200 × 100 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/beta-4.jpg'
         },
         {
           codigo: 'BETA 5 CUERPOS (CRGA005)',
@@ -1880,7 +1880,7 @@ window.CATALOGO_DATA = {
           medidas: '500 × 200 × 100 cm',
           material: 'Acero galvanizado',
           notas: ['Producto destacado · 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/modelo-beta-hero.jpg'
         },
         {
           codigo: 'BETA 6 CUERPOS (CRGA006)',
@@ -1888,7 +1888,7 @@ window.CATALOGO_DATA = {
           medidas: '600 × 200 × 100 cm',
           material: 'Acero galvanizado',
           notas: ['Abertura: 30 × 30 cm'],
-          imagen: ''
+          imagen: 'assets/productos/beta-6.jpg'
         }
       ],
       destacadoExtra: null,
@@ -1941,7 +1941,7 @@ window.CATALOGO_DATA = {
             'Producto destacado · Útil para pilas, tabs de latas y tapas plásticas',
             'Compatible: CRA001–005, CRB001–005, CRC001–005, CRD001–005'
           ],
-          imagen: ''
+          imagen: 'assets/productos/accesorios-estructuras-hero.jpg'
         },
         {
           codigo: 'CENEFAS DE RECICLAJE',
@@ -1952,7 +1952,7 @@ window.CATALOGO_DATA = {
             'Destaca la zona de reciclaje y suma información o logo corporativo',
             'Compatible: CRA001–005 y CRB001–005'
           ],
-          imagen: ''
+          imagen: 'assets/productos/acc-cenefa.jpg'
         },
         {
           codigo: 'TAPAS ACRÍLICAS',
@@ -1963,7 +1963,7 @@ window.CATALOGO_DATA = {
             'Bloquea olores, evita dispersión e impide deposición de desechos no deseados',
             'Compatible: CRA001–005, CRB001–005, CRC001–005, CRD001–005'
           ],
-          imagen: ''
+          imagen: 'assets/productos/acc-tapa.jpg'
         }
       ],
       destacadoExtra: null,
@@ -2016,7 +2016,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 80 × Alto 150 × Prof. 80 cm',
           material: 'Acero galvanizado',
           notas: ['Puerta frontal'],
-          imagen: ''
+          imagen: 'assets/productos/portacontenedores-hero.jpg'
         },
         {
           codigo: 'CRK002 · 2 RESIDUOS',
@@ -2024,7 +2024,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 150 × Alto 150 × Prof. 80 cm',
           material: 'Acero galvanizado',
           notas: ['Puerta frontal'],
-          imagen: ''
+          imagen: 'assets/productos/crk002.jpg'
         },
         {
           codigo: 'CRK003 · 3 RESIDUOS',
@@ -2032,7 +2032,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 220 × Alto 150 × Prof. 80 cm',
           material: 'Acero galvanizado',
           notas: ['Puerta frontal'],
-          imagen: ''
+          imagen: 'assets/productos/crk002.jpg'
         },
         {
           codigo: 'CRK004 · 1.100 LITROS',
@@ -2040,7 +2040,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 150 × Alto 180 × Prof. 110 cm',
           material: 'Acero galvanizado',
           notas: ['Puerta frontal gran volumen'],
-          imagen: ''
+          imagen: 'assets/productos/crk004.jpg'
         }
       ],
       destacadoExtra: {
@@ -2096,7 +2096,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 100 × Alto 110 × Prof. 100 cm',
           material: 'Metálica reforzada',
           notas: ['Abertura frontal', 'Piso terciado 15 mm gris'],
-          imagen: ''
+          imagen: 'assets/productos/crj001.jpg'
         },
         {
           codigo: 'CRJ002 · JAULA 1,5 M',
@@ -2104,7 +2104,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 150 × Alto 110 × Prof. 100 cm',
           material: 'Metálica reforzada',
           notas: ['Abertura frontal', 'Piso terciado 15 mm gris'],
-          imagen: ''
+          imagen: 'assets/productos/crj002.jpg'
         },
         {
           codigo: 'CRJ003 · JAULA 2 SACAS',
@@ -2112,7 +2112,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 200 × Alto 110 × Prof. 100 cm',
           material: 'Metálica reforzada',
           notas: ['Doble compartimiento', 'Abertura frontal'],
-          imagen: ''
+          imagen: 'assets/productos/jaulas-metalicas-hero.jpg'
         }
       ],
       destacadoExtra: null,
@@ -2162,7 +2162,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 280 × Alto 120 × Prof. 100 cm',
           material: 'Metálica pintada y rejas reforzadas',
           notas: ['Incluye cenefa con gráfica de 280 × 60 cm'],
-          imagen: ''
+          imagen: 'assets/productos/jau001-estructura.jpg'
         },
         {
           codigo: 'TECHO METÁLICO',
@@ -2170,7 +2170,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 300 × Alto 200–220 × Prof. 150 cm',
           material: 'Estructura y cubierta metálica',
           notas: ['Protege cartón y reciclables de lluvia y sol'],
-          imagen: ''
+          imagen: 'assets/productos/jau001-techo.jpg'
         }
       ],
       destacadoExtra: null,
@@ -2223,7 +2223,7 @@ window.CATALOGO_DATA = {
             'Sistema de plegado rápido y almacenamiento apilable',
             'Incluye ganchos para sacas y cenefa de 50 × 30 cm'
           ],
-          imagen: ''
+          imagen: 'assets/productos/sc001-plegado.jpg'
         }
       ],
       destacadoExtra: null,
@@ -2277,7 +2277,7 @@ window.CATALOGO_DATA = {
             'Revestimiento gráfico en las 4 caras y cenefa 100 × 20 cm',
             'Servicio de diseño personalizado con colores y logotipos'
           ],
-          imagen: ''
+          imagen: 'assets/productos/cpl001-plegado.jpg'
         }
       ],
       destacadoExtra: null,
@@ -2331,7 +2331,7 @@ window.CATALOGO_DATA = {
             '2 compartimientos cerrados + 1 compartimiento tipo jaula',
             'Incluye manilla y ruedas para fácil traslado'
           ],
-          imagen: ''
+          imagen: 'assets/productos/mv001-vista2.jpg'
         }
       ],
       destacadoExtra: null,
@@ -2381,7 +2381,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 45 × Alto 180 × Prof. 50 cm',
           material: 'Acero galvanizado + gráfica laminada',
           notas: ['Estructura vertical de 4 niveles para espacios reducidos'],
-          imagen: ''
+          imagen: 'assets/productos/estante-4-compartimientos-hero.jpg'
         },
         {
           codigo: 'EM001 · CAJÓN METÁLICO',
@@ -2389,7 +2389,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 37 × Alto 29 × Prof. 45 cm',
           material: 'Lata galvanizada 0,8 mm',
           notas: ['Incluye gráfica frontal impresa y laminada'],
-          imagen: ''
+          imagen: 'assets/productos/em001-cajon.jpg'
         }
       ],
       destacadoExtra: null,
@@ -2442,7 +2442,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 20 × Alto 30 × Prof. 20 cm',
           material: 'Policarbonato resistente',
           notas: ['Formato compacto de mesón'],
-          imagen: ''
+          imagen: 'assets/productos/crp001.jpg'
         },
         {
           codigo: 'CRP002 · 2do MODELO',
@@ -2450,7 +2450,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 20 × Alto 50 × Prof. 20 cm',
           material: 'Policarbonato resistente',
           notas: ['Formato intermedio'],
-          imagen: ''
+          imagen: 'assets/productos/crp002.jpg'
         },
         {
           codigo: 'CRP003 · 3er MODELO',
@@ -2458,7 +2458,7 @@ window.CATALOGO_DATA = {
           medidas: 'Ancho 20 × Alto 100 × Prof. 20 cm',
           material: 'Policarbonato resistente',
           notas: ['Columna de piso alta capacidad'],
-          imagen: ''
+          imagen: 'assets/productos/pilas-crp-hero.jpg'
         }
       ],
       destacadoExtra: null,
