@@ -73,313 +73,27 @@
   }
 
   // ==========================================================================
-  // 3. ILUSTRACIONES VECTORIALES DE RESPALDO (cuando no hay foto cargada aún)
+  // 3. RESPALDO MINIMALISTA (solo si un producto nuevo aún no tiene foto)
+  //    *Los modelos vectoriales completos están respaldados en la rama `version-vectores`.
   // ==========================================================================
-  function getColorHex(key) {
-    return (DATA.colores[key] && DATA.colores[key].hex) || '#0077C0';
+  function renderPhotoPlaceholder(label = 'Imagen pendiente') {
+    return `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#94a3b8;font-size:8pt;text-align:center;padding:8px;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>${label}</span>
+      </div>`;
   }
 
-  function renderProductIllustration(visualTipo, colores = ['azul', 'amarillo', 'verde']) {
-    const c1 = getColorHex(colores[0] || 'azul');
-    const c2 = getColorHex(colores[1] || colores[0] || 'amarillo');
-    const c3 = getColorHex(colores[2] || colores[0] || 'verde');
-
-    switch (visualTipo) {
-      case 'botella':
-        return `
-          <svg viewBox="0 0 260 175" width="100%" height="150" aria-hidden="true">
-            ${[
-              { x: 52, fill: c1 },
-              { x: 112, fill: c2 },
-              { x: 172, fill: c3 }
-            ]
-              .map(
-                (b) => `
-              <g transform="translate(${b.x},14)">
-                <rect x="11" y="0" width="18" height="14" rx="3" fill="${b.fill}" opacity="0.9"/>
-                <path d="M10 14 L30 14 L40 44 L40 132 C40 140 34 146 20 146 C6 146 0 140 0 132 L0 44 Z" fill="${b.fill}"/>
-                <circle cx="20" cy="54" r="9" fill="#0D233A" opacity="0.72"/>
-                <rect x="7" y="76" width="26" height="22" rx="4" fill="#FFFFFF" opacity="0.88"/>
-              </g>
-            `
-              )
-              .join('')}
-          </svg>`;
-
-      case 'mobicolor':
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            ${[
-              { x: 24, w: 50, h: 108, y: 40, fill: c1 },
-              { x: 86, w: 56, h: 118, y: 30, fill: c2 },
-              { x: 154, w: 94, h: 102, y: 46, fill: c3 }
-            ]
-              .map(
-                (b) => `
-              <g>
-                <rect x="${b.x - 3}" y="${b.y - 10}" width="${b.w + 6}" height="12" rx="4" fill="${b.fill}" filter="brightness(0.88)"/>
-                <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="${b.fill}"/>
-                <circle cx="${b.x + 12}" cy="${b.y + b.h + 4}" r="9" fill="#1E242B"/>
-                <circle cx="${b.x + b.w - 12}" cy="${b.y + b.h + 4}" r="9" fill="#1E242B"/>
-                <circle cx="${b.x + 12}" cy="${b.y + b.h + 4}" r="3.5" fill="#94A3B8"/>
-                <circle cx="${b.x + b.w - 12}" cy="${b.y + b.h + 4}" r="3.5" fill="#94A3B8"/>
-              </g>
-            `
-              )
-              .join('')}
-          </svg>`;
-
-      case 'rotoglobe':
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            ${[
-              { x: 18, mouth: c1 },
-              { x: 102, mouth: c2 },
-              { x: 186, mouth: c3 }
-            ]
-              .map(
-                (b) => `
-              <g transform="translate(${b.x},26)">
-                <rect x="33" y="-8" width="10" height="10" rx="2" fill="#64748B"/>
-                <path d="M12 0 L64 0 C72 0 76 12 76 34 L76 112 C76 120 70 124 62 124 L14 124 C6 124 0 120 0 112 L0 34 C0 12 4 0 12 0 Z" fill="#8D99A6"/>
-                <rect x="18" y="18" width="40" height="22" rx="4" fill="${b.mouth}"/>
-                <rect x="26" y="25" width="24" height="8" rx="3" fill="#0D233A" opacity="0.75"/>
-                <rect x="20" y="54" width="36" height="22" rx="3" fill="#FFFFFF" opacity="0.85"/>
-              </g>
-            `
-              )
-              .join('')}
-          </svg>`;
-
-      case 'pilas':
-        return `
-          <svg viewBox="0 0 260 170" width="100%" height="148" aria-hidden="true">
-            <g transform="translate(54,18)">
-              <rect x="4" y="0" width="34" height="14" rx="5" fill="#DC2626"/>
-              <rect x="8" y="14" width="26" height="106" fill="#E0F2FE" stroke="#94A3B8" stroke-width="2"/>
-              <rect x="12" y="78" width="18" height="40" rx="2" fill="#475569" opacity="0.5"/>
-              <rect x="2" y="120" width="38" height="12" rx="4" fill="#DC2626"/>
-            </g>
-            <g transform="translate(114,42)">
-              <rect x="4" y="0" width="34" height="14" rx="5" fill="#DC2626"/>
-              <rect x="8" y="14" width="26" height="82" fill="#E0F2FE" stroke="#94A3B8" stroke-width="2"/>
-              <rect x="12" y="64" width="18" height="30" rx="2" fill="#475569" opacity="0.5"/>
-              <rect x="2" y="96" width="38" height="12" rx="4" fill="#DC2626"/>
-            </g>
-            <g transform="translate(174,64)">
-              <path d="M8 10 C8 -4 44 -4 44 10" fill="none" stroke="#991B1B" stroke-width="4"/>
-              <rect x="2" y="10" width="48" height="74" rx="6" fill="#DC2626"/>
-              <rect x="14" y="34" width="24" height="24" rx="4" fill="#FFFFFF" opacity="0.9"/>
-            </g>
-          </svg>`;
-
-      case 'bolsas':
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="148" aria-hidden="true">
-            ${[
-              { x: 22, fill: c1 },
-              { x: 82, fill: c2 },
-              { x: 142, fill: c3 },
-              { x: 202, fill: getColorHex(colores[3] || 'gris') }
-            ]
-              .map(
-                (b) => `
-              <g transform="translate(${b.x},28)">
-                <path d="M14 14 C14 -2 40 -2 40 14" fill="none" stroke="${b.fill}" stroke-width="4.5"/>
-                <rect x="0" y="14" width="54" height="106" rx="4" fill="${b.fill}"/>
-                <rect x="8" y="68" width="38" height="16" rx="2" fill="#FFFFFF" opacity="0.9"/>
-              </g>
-            `
-              )
-              .join('')}
-          </svg>`;
-
-      case 'apilables':
-        return `
-          <svg viewBox="0 0 260 170" width="100%" height="150" aria-hidden="true">
-            ${[
-              { y: 12, lid: c1 },
-              { y: 60, lid: c2 },
-              { y: 108, lid: c3 }
-            ]
-              .map(
-                (b) => `
-              <g transform="translate(88,${b.y})">
-                <polygon points="8,0 76,0 84,12 0,12" fill="${b.lid}"/>
-                <rect x="4" y="12" width="76" height="36" rx="4" fill="#475569"/>
-                <rect x="18" y="16" width="48" height="12" rx="3" fill="#0F172A" opacity="0.7"/>
-              </g>
-            `
-              )
-              .join('')}
-          </svg>`;
-
-      case 'estacion-triple':
-      case 'metalico-tapa-plana':
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            <rect x="26" y="14" width="228" height="24" rx="4" fill="#FFFFFF" stroke="#0077C0" stroke-width="2"/>
-            <text x="140" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0D233A" font-family="sans-serif">PUNTO DE RECICLAJE · METÁLICO</text>
-            <rect x="26" y="38" width="228" height="14" fill="#1E293B"/>
-            <rect x="26" y="52" width="76" height="94" fill="${c1}"/>
-            <rect x="102" y="52" width="76" height="94" fill="${c2}"/>
-            <rect x="178" y="52" width="76" height="94" fill="${c3}"/>
-            <rect x="44" y="42" width="40" height="7" rx="2" fill="#0F172A"/>
-            <rect x="120" y="42" width="40" height="7" rx="2" fill="#0F172A"/>
-            <rect x="196" y="42" width="40" height="7" rx="2" fill="#0F172A"/>
-            <circle cx="44" cy="154" r="6.5" fill="#1E242B"/>
-            <circle cx="236" cy="154" r="6.5" fill="#1E242B"/>
-          </svg>`;
-
-      case 'metalico-techo':
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            <polygon points="16,38 140,8 264,38 256,45 140,18 24,45" fill="#6B3A2A"/>
-            <rect x="34" y="44" width="6" height="44" fill="#1E293B"/>
-            <rect x="240" y="44" width="6" height="44" fill="#1E293B"/>
-            <rect x="34" y="76" width="212" height="10" fill="#1E293B"/>
-            <rect x="34" y="86" width="70" height="62" fill="${c1}"/>
-            <rect x="104" y="86" width="72" height="62" fill="${c2}"/>
-            <rect x="176" y="86" width="70" height="62" fill="${c3}"/>
-            <circle cx="48" cy="155" r="6" fill="#1E242B"/>
-            <circle cx="232" cy="155" r="6" fill="#1E242B"/>
-          </svg>`;
-
-      case 'jaula-metalica':
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            <rect x="36" y="14" width="208" height="22" rx="3" fill="#0D233A"/>
-            <text x="140" y="29" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF" font-family="sans-serif">JAULA DE RECICLAJE · ACOPIO</text>
-            <rect x="36" y="36" width="208" height="114" fill="#F1F5F9" stroke="#1E293B" stroke-width="3.5"/>
-            <line x1="70" y1="36" x2="70" y2="150" stroke="#64748B" stroke-width="1.5"/>
-            <line x1="105" y1="36" x2="105" y2="150" stroke="#64748B" stroke-width="1.5"/>
-            <line x1="140" y1="36" x2="140" y2="150" stroke="#1E293B" stroke-width="2.5"/>
-            <line x1="175" y1="36" x2="175" y2="150" stroke="#64748B" stroke-width="1.5"/>
-            <line x1="210" y1="36" x2="210" y2="150" stroke="#64748B" stroke-width="1.5"/>
-            <line x1="36" y1="74" x2="244" y2="74" stroke="#64748B" stroke-width="1.5"/>
-            <line x1="36" y1="112" x2="244" y2="112" stroke="#64748B" stroke-width="1.5"/>
-            <rect x="36" y="144" width="208" height="8" fill="#475569"/>
-          </svg>`;
-
-      case 'porta-sacas':
-        return `
-          <svg viewBox="0 0 260 170" width="100%" height="150" aria-hidden="true">
-            <rect x="82" y="10" width="96" height="20" rx="3" fill="${c1}"/>
-            <rect x="64" y="34" width="132" height="118" fill="none" stroke="#1E293B" stroke-width="4.5"/>
-            <rect x="76" y="46" width="108" height="96" rx="4" fill="#CBD5E1" stroke="#64748B" stroke-dasharray="5 3" stroke-width="1.8"/>
-            <rect x="92" y="72" width="76" height="44" rx="4" fill="${c2}" opacity="0.9"/>
-          </svg>`;
-
-      case 'carro-movil':
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            <path d="M22 52 L42 52 L42 64" fill="none" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
-            <rect x="42" y="34" width="194" height="12" fill="#1E293B"/>
-            <rect x="42" y="46" width="66" height="96" fill="${c1}"/>
-            <rect x="108" y="46" width="66" height="96" fill="${c2}"/>
-            <rect x="174" y="46" width="62" height="96" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/>
-            <line x1="194" y1="46" x2="194" y2="142" stroke="#64748B" stroke-width="1.5"/>
-            <line x1="215" y1="46" x2="215" y2="142" stroke="#64748B" stroke-width="1.5"/>
-            <line x1="174" y1="78" x2="236" y2="78" stroke="#64748B" stroke-width="1.5"/>
-            <line x1="174" y1="110" x2="236" y2="110" stroke="#64748B" stroke-width="1.5"/>
-            <circle cx="60" cy="150" r="8" fill="#1E242B"/>
-            <circle cx="218" cy="150" r="8" fill="#1E242B"/>
-          </svg>`;
-
-      case 'estante-vertical':
-        return `
-          <svg viewBox="0 0 260 170" width="100%" height="150" aria-hidden="true">
-            <rect x="92" y="10" width="76" height="148" rx="4" fill="#1E293B"/>
-            <rect x="100" y="18" width="60" height="28" rx="3" fill="${c1}"/>
-            <rect x="100" y="52" width="60" height="28" rx="3" fill="${c2}"/>
-            <rect x="100" y="86" width="60" height="28" rx="3" fill="${c3}"/>
-            <rect x="100" y="120" width="60" height="28" rx="3" fill="#7C3AED"/>
-          </svg>`;
-
-      case 'accesorios':
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            <rect x="26" y="34" width="52" height="104" rx="5" fill="#DC2626"/>
-            <circle cx="52" cy="52" r="8" fill="#1E293B"/>
-            <rect x="92" y="34" width="52" height="104" rx="5" fill="#FACC15"/>
-            <circle cx="118" cy="52" r="8" fill="#1E293B"/>
-            <rect x="164" y="34" width="90" height="28" rx="4" fill="#0D233A"/>
-            <text x="209" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF" font-family="sans-serif">CENEFA</text>
-            <polygon points="166,118 252,118 242,84 176,84" fill="#BAE6FD" stroke="#0077C0" stroke-width="2" opacity="0.85"/>
-          </svg>`;
-
-      case 'cigarros':
-        return `
-          <svg viewBox="0 0 260 170" width="100%" height="150" aria-hidden="true">
-            <g transform="translate(58,48)">
-              <rect x="0" y="0" width="32" height="72" rx="6" fill="#1E242B"/>
-              <rect x="6" y="12" width="20" height="10" rx="2" fill="#94A3B8"/>
-            </g>
-            <g transform="translate(116,18)">
-              <rect x="0" y="0" width="34" height="128" rx="14" fill="#1E242B"/>
-              <rect x="7" y="16" width="20" height="12" rx="3" fill="#CBD5E1"/>
-            </g>
-            <g transform="translate(174,28)">
-              <polygon points="4,0 38,14 38,118 4,118" fill="#334155"/>
-              <rect x="10" y="20" width="20" height="14" rx="2" fill="#E2E8F0"/>
-            </g>
-          </svg>`;
-
-      case 'animales':
-        return `
-          <svg viewBox="0 0 270 170" width="100%" height="150" aria-hidden="true">
-            <g transform="translate(30,22)">
-              <ellipse cx="32" cy="76" rx="28" ry="52" fill="#2563EB"/>
-              <circle cx="32" cy="54" r="14" fill="#0F172A"/>
-              <circle cx="22" cy="34" r="4" fill="#FFFFFF"/>
-            </g>
-            <g transform="translate(106,30)">
-              <circle cx="14" cy="14" r="10" fill="#8B5A2B"/>
-              <circle cx="50" cy="14" r="10" fill="#8B5A2B"/>
-              <rect x="4" y="14" width="56" height="104" rx="24" fill="#8B5A2B"/>
-              <ellipse cx="32" cy="62" rx="16" ry="12" fill="#0F172A"/>
-            </g>
-            <g transform="translate(184,36)">
-              <circle cx="16" cy="14" r="9" fill="#18A558"/>
-              <circle cx="48" cy="14" r="9" fill="#18A558"/>
-              <circle cx="16" cy="14" r="4" fill="#FFFFFF"/>
-              <circle cx="48" cy="14" r="4" fill="#FFFFFF"/>
-              <rect x="2" y="16" width="60" height="96" rx="26" fill="#18A558"/>
-              <ellipse cx="32" cy="58" rx="18" ry="11" fill="#0F172A"/>
-            </g>
-          </svg>`;
-
-      default:
-        // Estación de 3 contenedores modernos de reciclaje (Ciclo Pro, Eco Flow, Spectrum, etc.)
-        return `
-          <svg viewBox="0 0 280 170" width="100%" height="150" aria-hidden="true">
-            ${[
-              { x: 28, lid: c1 },
-              { x: 104, lid: c2 },
-              { x: 180, lid: c3 }
-            ]
-              .map(
-                (b) => `
-              <g transform="translate(${b.x},18)">
-                <rect x="8" y="0" width="52" height="22" rx="4" fill="${b.lid}" opacity="0.92"/>
-                <rect x="0" y="28" width="68" height="16" rx="5" fill="${b.lid}"/>
-                <rect x="4" y="42" width="60" height="96" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"/>
-                <rect x="16" y="64" width="36" height="36" rx="6" fill="${b.lid}"/>
-                <circle cx="34" cy="82" r="9" fill="#FFFFFF" opacity="0.9"/>
-              </g>
-            `
-              )
-              .join('')}
-          </svg>`;
-    }
-  }
-
-  function renderModelThumb(modelo, visualTipo, colores) {
+  function renderModelThumb(modelo) {
     if (modelo.imagen) {
       return `<img src="${modelo.imagen}" alt="${modelo.codigo}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-              <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${renderProductIllustration(visualTipo, colores)}</div>`;
+              <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${renderPhotoPlaceholder(modelo.codigo)}</div>`;
     }
-    return renderProductIllustration(visualTipo, colores);
+    return renderPhotoPlaceholder(modelo.codigo);
   }
 
   // ==========================================================================
@@ -566,7 +280,7 @@
       .join('');
 
     const heroImgPath = producto.imagenes && producto.imagenes.principal;
-    const fallbackSvg = renderProductIllustration(producto.visualTipo, producto.colores);
+    const fallbackPlaceholder = renderPhotoPlaceholder(producto.nombre);
 
     const heroVisualHtml = heroImgPath
       ? `
@@ -575,11 +289,11 @@
           alt="${producto.nombre}"
           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';this.nextElementSibling.nextElementSibling.style.display='block';"
         />
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${fallbackSvg}</div>
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${fallbackPlaceholder}</div>
         <span class="photo-slot-hint no-print" style="display:none;">Foto: ${heroImgPath}</span>
       `
       : `
-        <div style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">${fallbackSvg}</div>
+        <div style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">${fallbackPlaceholder}</div>
       `;
 
     const modelCount = Math.min(producto.modelos.length, 6);
@@ -588,7 +302,7 @@
         (m) => `
         <article class="model-card">
           <div class="model-thumb">
-            ${renderModelThumb(m, producto.visualTipo, producto.colores)}
+            ${renderModelThumb(m)}
           </div>
           <div class="model-body">
             <div class="model-code-pill">${m.codigo}</div>
