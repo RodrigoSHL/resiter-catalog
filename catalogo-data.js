@@ -21,6 +21,7 @@ window.CATALOGO_DATA = {
     empresa: 'Resiter Industrial S.A.',
     marca: 'RESITER',
     taglineMarca: 'Gestión y Valorización de Residuos',
+    logo: 'assets/logos/logo-resiter-gvdr.jpeg',
     paises: ['CL', 'PE', 'UY', 'CO', 'MX', 'ES'],
     edicion: 'Edición 2026',
     tituloPortada: 'Catálogo de Herramientas para la Segregación de Residuos',

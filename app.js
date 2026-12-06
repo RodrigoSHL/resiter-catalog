@@ -46,14 +46,29 @@
 
   // ==========================================================================
   // 2. LOGO VECTORIAL RESITER
+  // 2. LOGO CORPORATIVO RESITER (imagen oficial con respaldo vectorial)
   // ==========================================================================
   function renderResiterLogo(size = 'sm', showFlags = false) {
+  function renderResiterLogoFallback(size = 'sm') {
     const scales = {
       sm: { arcW: 56, arcH: 13, wordSize: '13pt', tagSize: '4.4pt' },
       md: { arcW: 86, arcH: 20, wordSize: '20pt', tagSize: '6pt' },
       lg: { arcW: 112, arcH: 26, wordSize: '26pt', tagSize: '7.4pt' }
     };
     const s = scales[size] || scales.sm;
+    return `
+      <svg width="${s.arcW}" height="${s.arcH}" viewBox="0 0 120 28" aria-hidden="true">
+        <path d="M6 26 C 34 2, 86 2, 114 26 C 84 17, 36 17, 6 26 Z" fill="#0077C0"/>
+      </svg>
+      <div class="logo-word" style="font-size:${s.wordSize};">${DATA.meta.marca}</div>
+      <div class="logo-tagline" style="font-size:${s.tagSize};">${DATA.meta.taglineMarca}</div>
+    `;
+  }
+
+  function renderResiterLogo(size = 'sm', showFlags = false) {
+    const sizeKey = ['sm', 'md', 'lg'].includes(size) ? size : 'sm';
+    const logoSrc = DATA.meta.logo || 'assets/logos/logo-resiter-gvdr.jpeg';
+    const altText = `${DATA.meta.marca} — ${DATA.meta.taglineMarca}`;
     const flagsHtml = showFlags
       ? `<div class="flags-strip">${DATA.meta.paises
           .map((code) => `<span class="flag-pill">${code}</span>`)
@@ -67,6 +82,18 @@
         </svg>
         <div class="logo-word" style="font-size:${s.wordSize};">${DATA.meta.marca}</div>
         <div class="logo-tagline" style="font-size:${s.tagSize};">${DATA.meta.taglineMarca}</div>
+      <div class="resiter-logo resiter-logo--${sizeKey}">
+        <div class="resiter-logo-frame">
+          <img
+            class="resiter-logo-img"
+            src="${logoSrc}"
+            alt="${altText}"
+            onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling.style.display='flex';"
+          />
+        </div>
+        <div class="resiter-logo-fallback" style="display:none;">
+          ${renderResiterLogoFallback(sizeKey)}
+        </div>
         ${flagsHtml}
       </div>
     `;

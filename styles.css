@@ -291,10 +291,48 @@ img {
 }
 
 /* ==========================================================================
-   Logo Resiter (SVG limpio)
+   Logo Resiter (Imagen oficial con recorte limpio de márgenes)
    ========================================================================== */
 .resiter-logo {
   display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.resiter-logo-frame {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.resiter-logo--sm .resiter-logo-frame {
+  width: 29mm;
+  height: 17.5mm;
+}
+
+.resiter-logo--md .resiter-logo-frame {
+  width: 48mm;
+  height: 29mm;
+}
+
+.resiter-logo--lg .resiter-logo-frame {
+  width: 62mm;
+  height: 37.5mm;
+}
+
+.resiter-logo-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 132%;
+  max-width: none;
+  height: auto;
+  display: block;
+}
+
+.resiter-logo-fallback {
   flex-direction: column;
   align-items: center;
   line-height: 1;
@@ -377,7 +415,7 @@ img {
   z-index: 2;
   background: #ffffff;
   width: 68mm;
-  padding: 9mm 7mm 8mm;
+  padding: 7.5mm 7mm 10mm;
   border-radius: 0 0 34mm 34mm;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   display: flex;
@@ -664,9 +702,9 @@ img {
 .toc-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   border-bottom: 2px solid var(--brand-primary);
-  padding-bottom: 3.5mm;
+  padding-bottom: 3mm;
   margin-bottom: 4mm;
 }
 
@@ -856,7 +894,7 @@ img {
 }
 
 .product-header-logo {
-  padding-top: 4.5mm;
+  padding-top: 3mm;
 }
 
 /* Banda Hero: Imagen + Descripción + Beneficios */
