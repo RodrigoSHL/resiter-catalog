@@ -45,10 +45,43 @@
   }
 
   // ==========================================================================
-  // 2. LOGO VECTORIAL RESITER
-  // 2. LOGO CORPORATIVO RESITER (imagen oficial con respaldo vectorial)
+  // 2. BANDERAS VECTORIALES Y LOGO CORPORATIVO RESITER
   // ==========================================================================
-  function renderResiterLogo(size = 'sm', showFlags = false) {
+  const COUNTRY_FLAGS = {
+    CL: {
+      name: 'Chile',
+      svg: `<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#FFFFFF"/><rect y="8" width="24" height="8" fill="#D52B1E"/><rect width="8" height="8" fill="#0039A6"/><polygon points="4,1.7 4.65,3.6 6.65,3.6 5.05,4.75 5.65,6.65 4,5.5 2.35,6.65 2.95,4.75 1.35,3.6 3.35,3.6" fill="#FFFFFF"/></svg>`
+    },
+    PE: {
+      name: 'Perú',
+      svg: `<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#D91023"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#D91023"/></svg>`
+    },
+    UY: {
+      name: 'Uruguay',
+      svg: `<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#FFFFFF"/><rect y="1.78" width="24" height="1.78" fill="#0038A8"/><rect y="5.33" width="24" height="1.78" fill="#0038A8"/><rect y="8.89" width="24" height="1.78" fill="#0038A8"/><rect y="12.44" width="24" height="1.78" fill="#0038A8"/><rect width="8.9" height="8.9" fill="#FFFFFF"/><g transform="translate(4.45 4.45)"><circle r="1.8" fill="#FCD116" stroke="#9B6B00" stroke-width="0.25"/><path d="M0,-3.1 L0,-2.1 M0,2.1 L0,3.1 M-3.1,0 L-2.1,0 M2.1,0 L3.1,0 M-2.2,-2.2 L-1.5,-1.5 M1.5,1.5 L2.2,2.2 M2.2,-2.2 L1.5,-1.5 M-1.5,1.5 L-2.2,2.2" stroke="#FCD116" stroke-width="0.65" stroke-linecap="round"/></g></svg>`
+    },
+    CO: {
+      name: 'Colombia',
+      svg: `<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#FCD116"/><rect y="8" width="24" height="4" fill="#003893"/><rect y="12" width="24" height="4" fill="#CE1126"/></svg>`
+    },
+    MX: {
+      name: 'México',
+      svg: `<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#006847"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#CE1126"/><circle cx="12" cy="8" r="1.6" fill="#8C5A2B"/><path d="M10.1,8.6 A2.1,2.1 0 0,0 13.9,8.6" fill="none" stroke="#1E7F43" stroke-width="0.6" stroke-linecap="round"/><circle cx="12" cy="7.4" r="0.6" fill="#C99A2E"/></svg>`
+    },
+    ES: {
+      name: 'España',
+      svg: `<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="4" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/><rect y="12" width="24" height="4" fill="#AA151B"/><rect x="6.3" y="6.3" width="2.4" height="3.2" rx="0.6" fill="#AA151B" stroke="#C89B1B" stroke-width="0.4"/><rect x="6.7" y="5.4" width="1.6" height="0.8" rx="0.2" fill="#C89B1B"/></svg>`
+    }
+  };
+
+  function renderCountryFlag(code) {
+    const flag = COUNTRY_FLAGS[code];
+    if (!flag) {
+      return `<span class="flag-pill">${code}</span>`;
+    }
+    return `<span class="flag-icon" title="${flag.name}" role="img" aria-label="${flag.name}">${flag.svg}</span>`;
+  }
+
   function renderResiterLogoFallback(size = 'sm') {
     const scales = {
       sm: { arcW: 56, arcH: 13, wordSize: '13pt', tagSize: '4.4pt' },
@@ -70,18 +103,10 @@
     const logoSrc = DATA.meta.logo || 'assets/logos/logo-resiter-gvdr.jpeg';
     const altText = `${DATA.meta.marca} — ${DATA.meta.taglineMarca}`;
     const flagsHtml = showFlags
-      ? `<div class="flags-strip">${DATA.meta.paises
-          .map((code) => `<span class="flag-pill">${code}</span>`)
-          .join('')}</div>`
+      ? `<div class="flags-strip">${DATA.meta.paises.map(renderCountryFlag).join('')}</div>`
       : '';
 
     return `
-      <div class="resiter-logo">
-        <svg width="${s.arcW}" height="${s.arcH}" viewBox="0 0 120 28" aria-hidden="true">
-          <path d="M6 26 C 34 2, 86 2, 114 26 C 84 17, 36 17, 6 26 Z" fill="#0077C0"/>
-        </svg>
-        <div class="logo-word" style="font-size:${s.wordSize};">${DATA.meta.marca}</div>
-        <div class="logo-tagline" style="font-size:${s.tagSize};">${DATA.meta.taglineMarca}</div>
       <div class="resiter-logo resiter-logo--${sizeKey}">
         <div class="resiter-logo-frame">
           <img
