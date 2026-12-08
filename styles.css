@@ -1114,6 +1114,11 @@ img {
   line-height: 1.3;
 }
 
+.pending-data {
+  color: #16803c;
+  font-weight: 800;
+}
+
 /* Swatches de colores estandarizados */
 .swatches-wrap {
   display: flex;

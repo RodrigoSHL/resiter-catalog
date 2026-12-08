@@ -121,6 +121,8 @@ window.CATALOGO_DATA = {
     naranja: { nombre: 'Naranja', residuo: 'Especiales', hex: '#F97316' },
     morado: { nombre: 'Morado', residuo: 'Electrónicos', hex: '#7C3AED' },
     blanco: { nombre: 'Blanco', residuo: 'Neutro', hex: '#F8FAFC' },
+    grisOscuro: { nombre: 'Gris oscuro', residuo: 'Neutro', hex: '#3F454B' },
+    grisClaro: { nombre: 'Gris claro', residuo: 'Neutro', hex: '#D1D5DB' },
     plata: { nombre: 'Metalizado', residuo: 'Símil acero', hex: '#B8C4CE' },
     transparente: { nombre: 'Transparente', residuo: 'Visibilidad interna', hex: '#E0F2FE' }
   },
@@ -2463,6 +2465,69 @@ window.CATALOGO_DATA = {
         }
       ],
       destacadoExtra: null,
+      visible: true
+    },
+
+    // ========================================================================
+    // LANZAMIENTO: ESTACIÓN METÁLICA MODULAR
+    // ========================================================================
+    {
+      id: 'estacion-metalica-modular',
+      categoria: 'metalicos',
+      nombre: 'Estación Metálica Modular con Ruedas',
+      subtitulo: 'Una estación móvil que se adapta a cada espacio y necesidad.',
+      descripcion:
+        'Sistema configurable desde un módulo individual hasta una estación de seis compartimientos. Su gráfica intuitiva facilita la segregación en origen y sus ruedas permiten moverla durante el retiro de residuos y las tareas de limpieza.',
+      ambiente: ['Oficinas', 'Edificios', 'Áreas comunes', 'Interior'],
+      etiqueta: 'Nuevo lanzamiento',
+      visualTipo: 'metalico-modular',
+      imagenes: {
+        principal: 'assets/productos/estacion-metalica-modular-hero.png'
+      },
+      beneficios: [
+        {
+          icono: 'layers',
+          titulo: 'Configuración de 1 a 6 fracciones',
+          texto: 'Combine módulos para aluminio, plástico, papel y cartón, vidrio, orgánicos y otros.'
+        },
+        {
+          icono: 'palette',
+          titulo: 'Seis acabados disponibles',
+          texto: 'Blanco, negro, gris oscuro, gris claro, café oscuro y beige para integrarse al entorno.'
+        },
+        {
+          icono: 'sliders',
+          titulo: 'Movilidad para la operación diaria',
+          texto: 'Ruedas de alto tráfico para facilitar el traslado, el retiro de residuos y la limpieza.'
+        }
+      ],
+      especificaciones: {
+        material: 'Estructura metálica',
+        capacidadResumen: 'Configurable de 1 a 6 compartimientos',
+        aperturas: '<span class="pending-data">Tipo de apertura: por confirmar</span>'
+      },
+      colores: ['blanco', 'negro', 'grisOscuro', 'grisClaro', 'cafe', 'beige'],
+      modelos: [
+        {
+          codigo: 'ESTACIÓN MODULAR · 1 A 6 COMPARTIMIENTOS',
+          capacidad: '<span class="pending-data">Capacidad por módulo: por confirmar</span>',
+          medidas: '<span class="pending-data">Medidas según configuración: por confirmar</span>',
+          material: 'Estructura metálica',
+          notas: [
+            'Ruedas de alto tráfico',
+            '<span class="pending-data">Espesor, terminación y carga máxima: por confirmar</span>'
+          ],
+          imagen: 'assets/productos/estacion-metalica-modular-colores.png'
+        }
+      ],
+      destacadoExtra: {
+        titulo: 'Fracciones que puede incluir',
+        items: [
+          'Aluminio · Plástico · Papel y Cartón',
+          'Vidrio · Orgánicos · Otros',
+          'Solicita un fotomontaje gratuito con el logo de tu organización.'
+        ]
+      },
       visible: true
     }
   ]
